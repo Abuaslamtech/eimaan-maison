@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { MapPin, ShoppingBag, Store, Truck } from 'lucide-react'
 import {
+  DELIVERY_STATE_GROUPS,
   DELIVERY_ZONES,
   deliveryFee,
-  NIGERIAN_STATES,
   PICKUP_ADDRESS,
   type DeliveryMethod,
 } from '../data/delivery'
@@ -343,10 +343,18 @@ export default function CheckoutPage() {
                             className={`${inputBase} ${errors.state ? 'border-red-400' : 'border-gold-400/25 focus:border-gold-400'}`}
                           >
                             <option value="">Select state</option>
-                            {NIGERIAN_STATES.map(s => (
-                              <option key={s} value={s} className="bg-noir-900 text-cream-100">
-                                {s}
-                              </option>
+                            {DELIVERY_STATE_GROUPS.map(group => (
+                              <optgroup
+                                key={group.label}
+                                label={`${group.label} — ${formatNaira(group.fee)} (${group.eta})`}
+                                className="bg-noir-900 text-gold-300"
+                              >
+                                {group.states.map(s => (
+                                  <option key={s} value={s} className="bg-noir-900 text-cream-100">
+                                    {s} — {formatNaira(group.fee)}
+                                  </option>
+                                ))}
+                              </optgroup>
                             ))}
                           </select>
                           {errors.state && (

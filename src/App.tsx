@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar'
 import CartDrawer from './components/CartDrawer'
+import StickyCartBar from './components/StickyCartBar'
 import Footer from './components/Footer'
 import { CartProvider } from './lib/cart'
 import { normalizePath, RouterProvider, useRouter } from './lib/router'
@@ -32,6 +33,7 @@ function AppShell() {
       <Navbar />
       <main id="main">{page}</main>
       <Footer />
+      <StickyCartBar />
       <CartDrawer />
     </>
   )

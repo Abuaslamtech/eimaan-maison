@@ -143,8 +143,20 @@ export default function PaymentView({ order, onClearOrder }: PaymentViewProps) {
         </div>
 
         <p className="font-body text-sm text-cream-100/85 bg-gold-400/5 border border-gold-400/20 px-4 py-3">
-          Use <strong className="text-gold-300 font-medium">{order.ref}</strong> as your transfer narration/description.
+          Use <strong className="text-gold-300 font-medium">{order.ref}</strong> as your transfer narration/description. Your order will only be processed and dispatched after payment is confirmed.
         </p>
+
+        {/* Step-by-step WhatsApp receipt checklist */}
+        <div className="bg-noir-950/50 border border-gold-400/15 px-5 py-4 space-y-2">
+          <p className="font-body text-xs tracking-[0.2em] uppercase text-gold-300">
+            How to confirm your order
+          </p>
+          <ol className="list-decimal list-inside space-y-1 font-body text-sm text-cream-100/80">
+            <li>Tap <strong className="text-cream-100 font-medium">I&apos;ve paid — send receipt on WhatsApp</strong> below.</li>
+            <li>Send the pre-filled order message in the chat.</li>
+            <li>Tap the attach (<strong className="text-cream-100 font-medium">📎</strong>) button and send your transfer screenshot.</li>
+          </ol>
+        </div>
 
         {/* Actions */}
         <div className="space-y-3 pt-1">
@@ -157,9 +169,6 @@ export default function PaymentView({ order, onClearOrder }: PaymentViewProps) {
             <MessageCircle size={16} aria-hidden="true" />
             I&apos;ve paid — send receipt on WhatsApp
           </a>
-          <p className="font-body text-xs text-cream-100/65 text-center">
-            Attach your transfer screenshot in the WhatsApp chat so we can confirm and dispatch your order.
-          </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <button

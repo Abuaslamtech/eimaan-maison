@@ -145,7 +145,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const add = useCallback((id: string, qty = 1) => {
     dispatch({ type: 'add', id, qty })
-    setIsOpen(true)
   }, [])
 
   const setQty = useCallback((id: string, qty: number) => {
