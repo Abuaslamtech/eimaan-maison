@@ -1,29 +1,48 @@
-import Navbar      from './components/Navbar'
-import Hero        from './components/Hero'
-import About       from './components/About'
-import Skincare    from './components/Skincare'
-import Consultation from './components/Consultation'
-import Fragrance   from './components/Fragrance'
-import Gifting     from './components/Gifting'
-import Visit       from './components/Visit'
-import CtaBanner   from './components/CtaBanner'
-import Footer      from './components/Footer'
+import Navbar from './components/Navbar'
+import CartDrawer from './components/CartDrawer'
+import Footer from './components/Footer'
+import { CartProvider } from './lib/cart'
+import { normalizePath, RouterProvider, useRouter } from './lib/router'
+import HomePage from './pages/HomePage'
+import ShopPage from './pages/ShopPage'
+import CheckoutPage from './pages/CheckoutPage'
 
-export default function App() {
+interface AppProps {
+  path?: string
+}
+
+function AppShell() {
+  const { path } = useRouter()
+
+  let page = <HomePage />
+  if (path === '/shop') {
+    page = <ShopPage />
+  } else if (path === '/checkout') {
+    page = <CheckoutPage />
+  }
+
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] btn-gold"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skincare />
-        <Consultation />
-        <Fragrance />
-        <Gifting />
-        <Visit />
-        <CtaBanner />
-      </main>
+      <main id="main">{page}</main>
       <Footer />
+      <CartDrawer />
     </>
+  )
+}
+
+export default function App({ path = '/' }: AppProps) {
+  return (
+    <RouterProvider initialPath={normalizePath(path)}>
+      <CartProvider>
+        <AppShell />
+      </CartProvider>
+    </RouterProvider>
   )
 }

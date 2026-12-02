@@ -30,6 +30,7 @@ export default {
         },
         // ── Noir/dark palette ────────────────────
         noir: {
+          950: '#0a0805',
           900: '#0e0c09',
           800: '#1a1610',
           700: '#251f16',
@@ -63,8 +64,8 @@ export default {
       },
 
       animation: {
-        'fade-in-up': 'fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both',
-        'fade-in':    'fadeIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'fade-in-up': 'fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'fade-in':    'fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

@@ -1,9 +1,15 @@
-import { MessageCircle, Globe, Share2 } from 'lucide-react'
+import { MessageCircle } from 'lucide-react'
+import { NAV_LINKS } from '../lib/nav'
+import { SOCIAL_LINKS, waLink } from '../lib/contact'
+import { Link } from '../lib/router'
+import { InstagramIcon } from './icons/InstagramIcon'
+import { FacebookIcon } from './icons/FacebookIcon'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+
   return (
-    <footer className="bg-[#0a0805] border-t border-[rgba(212,168,67,0.08)] py-12 px-6">
+    <footer className="bg-noir-950 border-t border-gold-400/10 pt-12 pb-20 sm:pb-12 px-6">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Brand */}
@@ -22,64 +28,58 @@ export default function Footer() {
             </picture>
           </div>
 
-          {/* Links */}
-          <nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6" aria-label="Footer navigation">
-            {[
-              { label: 'About',        href: '#about' },
-              { label: 'Skincare',     href: '#skincare' },
-              { label: 'Fragrance',    href: '#fragrance' },
-              { label: 'Consultation', href: '#consultation' },
-              { label: 'Visit Us',     href: '#visit' },
-            ].map(l => (
-              <a
+          {/* Links — shared page-order navigation */}
+          <nav className="flex flex-wrap items-center justify-center gap-2 sm:gap-5" aria-label="Footer navigation">
+            {NAV_LINKS.map(l => (
+              <Link
                 key={l.href}
-                href={l.href}
-                className="font-body text-xs tracking-widest uppercase text-[#fdf8ef]/75 hover:text-[#e8c45d] transition-colors px-1.5 py-0.5 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a843]"
+                to={l.href}
+                className="font-body text-xs tracking-widest uppercase text-cream-100/80 hover:text-gold-300 transition-colors min-h-11 inline-flex items-center px-2 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           {/* Socials */}
           <div className="flex items-center gap-2">
             <a
-              href="https://instagram.com/eimaan_maison"
+              href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Eimaan Maison on Instagram (opens in new tab)"
-              className="w-10 h-10 flex items-center justify-center text-[#fdf8ef]/75 hover:text-[#d4a843] border border-transparent hover:border-[rgba(212,168,67,0.25)] hover:bg-[rgba(212,168,67,0.06)] active:scale-95 transition-all rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a843]"
+              className="w-11 h-11 flex items-center justify-center text-cream-100/80 hover:text-gold-400 border border-transparent hover:border-gold-400/25 hover:bg-gold-400/5 active:scale-95 transition-[color,background-color,border-color,transform] rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
             >
-              <Globe size={18} />
+              <InstagramIcon size={18} />
             </a>
             <a
-              href="https://facebook.com/eimaanmaison"
+              href={SOCIAL_LINKS.facebook}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Eimaan Maison on Facebook (opens in new tab)"
-              className="w-10 h-10 flex items-center justify-center text-[#fdf8ef]/75 hover:text-[#d4a843] border border-transparent hover:border-[rgba(212,168,67,0.25)] hover:bg-[rgba(212,168,67,0.06)] active:scale-95 transition-all rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a843]"
+              className="w-11 h-11 flex items-center justify-center text-cream-100/80 hover:text-gold-400 border border-transparent hover:border-gold-400/25 hover:bg-gold-400/5 active:scale-95 transition-[color,background-color,border-color,transform] rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
             >
-              <Share2 size={18} />
+              <FacebookIcon size={18} />
             </a>
             <a
-              href="https://wa.me/2348138933237"
+              href={waLink()}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with Eimaan Maison on WhatsApp (opens in new tab)"
-              className="w-10 h-10 flex items-center justify-center text-[#fdf8ef]/75 hover:text-[#d4a843] border border-transparent hover:border-[rgba(212,168,67,0.25)] hover:bg-[rgba(212,168,67,0.06)] active:scale-95 transition-all rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a843]"
+              className="w-11 h-11 flex items-center justify-center text-cream-100/80 hover:text-gold-400 border border-transparent hover:border-gold-400/25 hover:bg-gold-400/5 active:scale-95 transition-[color,background-color,border-color,transform] rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
             >
-              <MessageCircle size={18} />
+              <MessageCircle size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
 
         <div className="gold-divider my-8" />
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p className="font-body text-xs text-[#fdf8ef]/70">
-            &copy; {year} Eimaan Maison Enterprises. BN No. 9650895. All rights reserved.
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left sm:pr-16">
+          <p className="font-body text-xs text-cream-100/75">
+            &copy; {year} Eimaan Maison Enterprises · Registered business · BN 9650895
           </p>
-          <p className="font-body text-xs text-[#fdf8ef]/70">
+          <p className="font-body text-xs text-cream-100/75">
             No. 12 Sabuwar Kasuwa, Katsina, Nigeria
           </p>
         </div>

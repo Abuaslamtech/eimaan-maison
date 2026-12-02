@@ -1,10 +1,28 @@
 import { Gift, Package, Star, Heart, MessageCircle } from 'lucide-react'
+import { waLink } from '../lib/contact'
+import SectionHeader from './SectionHeader'
 
 const GIFT_OPTIONS = [
-  { icon: <Package size={20} />,     label: 'Gift Boxes',            desc: 'Beautifully assembled gift boxes featuring our skincare and fragrance essentials.' },
-  { icon: <Star size={20} />,        label: 'Fragrance Sets',        desc: 'Paired or curated sets of complementary scents for any occasion or personality.' },
-  { icon: <Heart size={20} />,       label: 'Skincare Sets',         desc: 'Thoughtfully selected skincare routines packaged as a complete gifting experience.' },
-  { icon: <Gift size={20} />,        label: 'Custom Packaging',      desc: 'Personalised, luxury packaging for weddings, milestones, corporate events and more.' },
+  {
+    icon: <Package size={20} aria-hidden="true" />,
+    label: 'Gift Boxes',
+    desc: 'Ready-to-give boxes pairing our skincare and perfume oils.',
+  },
+  {
+    icon: <Star size={20} aria-hidden="true" />,
+    label: 'Fragrance Sets',
+    desc: 'Matched pairs of scents for daily wear or special occasions.',
+  },
+  {
+    icon: <Heart size={20} aria-hidden="true" />,
+    label: 'Skincare Sets',
+    desc: 'Complete starter routines packed together for easy daily care.',
+  },
+  {
+    icon: <Gift size={20} aria-hidden="true" />,
+    label: 'Custom Packaging',
+    desc: 'Custom wrapping for weddings, birthdays, Eid, and corporate gifts.',
+  },
 ]
 
 export default function Gifting() {
@@ -15,55 +33,54 @@ export default function Gifting() {
       style={{
         background: `
           radial-gradient(ellipse 60% 40% at 100% 0%, rgba(212,168,67,0.06) 0%, transparent 60%),
-          #0e0c09
-        `
+          var(--noir-900)
+        `,
       }}
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left: copy */}
           <div>
-            <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-[#e8c45d] mb-4">
-              Special Occasions
+            <SectionHeader
+              align="left"
+              eyebrow="Ready-to-Give Sets"
+              title={
+                <>
+                  Gifting &amp;<br />
+                  <span className="text-gold-gradient italic">Special Occasions</span>
+                </>
+              }
+              className="mb-8"
+            />
+            <p className="font-body text-sm md:text-base text-cream-100/80 leading-relaxed mb-4">
+              Skip the last-minute wrapping. We put together skincare and fragrance gift
+              boxes for birthdays, weddings, Eid, and corporate events.
             </p>
-            <h2 className="font-display text-4xl md:text-5xl font-light text-[#fdf8ef] mb-6 leading-tight text-balance">
-              Gifting &amp;<br />
-              <span className="text-gold-gradient italic">Special Occasions</span>
-            </h2>
-            <div className="gold-divider w-24 mb-8" />
-            <p className="font-body text-sm text-[#fdf8ef]/80 leading-relaxed mb-4">
-              Eimaan Maison offers thoughtfully curated gift sets, luxury packaging, and
-              custom arrangements designed to make every occasion memorable.
-            </p>
-            <p className="font-body text-sm text-[#fdf8ef]/80 leading-relaxed mb-10">
-              Whether it's a birthday, wedding, Eid, or a corporate gesture, we ensure
-              your gift arrives with the elegance it deserves.
+            <p className="font-body text-sm md:text-base text-cream-100/80 leading-relaxed mb-10">
+              Pick a ready set or tell us your budget on WhatsApp and we will pack it for delivery.
             </p>
             <a
-              href="https://wa.me/2348138933237?text=Hi%20Eimaan%20Maison%2C%20I'd%20like%20to%20arrange%20a%20gift%20or%20custom%20packaging."
+              href={waLink("Hi Eimaan Maison, I'd like to arrange a gift or custom packaging.")}
               target="_blank"
               rel="noopener noreferrer"
               id="gifting-enquire-cta"
               aria-label="Enquire about custom gift sets on WhatsApp (opens in new tab)"
               className="btn-gold"
             >
-              <MessageCircle size={15} />
+              <MessageCircle size={15} aria-hidden="true" />
               Enquire on WhatsApp
             </a>
           </div>
 
-          {/* Right: gift options */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {GIFT_OPTIONS.map((g, i) => (
-              <div
-                key={i}
-                className="glass-card p-6 group hover:border-[rgba(212,168,67,0.25)] hover:-translate-y-1 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(212,168,67,0.07)]"
-              >
-                <div className="w-10 h-10 border border-[rgba(212,168,67,0.25)] flex items-center justify-center text-[#d4a843] mb-4 group-hover:bg-[rgba(212,168,67,0.08)] transition-colors">
+          {/* Right: 2-column list with dividers */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8 border-t border-gold-400/15 pt-8">
+            {GIFT_OPTIONS.map(g => (
+              <div key={g.label} className="pb-6 border-b border-gold-400/15">
+                <div className="w-10 h-10 border border-gold-400/30 flex items-center justify-center text-gold-400 mb-4">
                   {g.icon}
                 </div>
-                <h3 className="font-display text-lg text-[#fdf8ef] mb-2">{g.label}</h3>
-                <p className="font-body text-xs text-[#fdf8ef]/70 leading-relaxed">{g.desc}</p>
+                <h3 className="font-display text-xl text-cream-100 mb-2">{g.label}</h3>
+                <p className="font-body text-sm text-cream-100/80 leading-relaxed">{g.desc}</p>
               </div>
             ))}
           </div>

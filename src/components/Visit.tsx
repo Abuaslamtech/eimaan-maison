@@ -1,7 +1,17 @@
 import { MapPin, Clock, Phone, Mail, MessageCircle, ExternalLink } from 'lucide-react'
+import {
+  EMAIL_ADDRESS,
+  MAPS_EMBED_URL,
+  MAPS_URL,
+  PHONE_DISPLAY,
+  PHONE_NUMBER,
+  waLink,
+} from '../lib/contact'
+import SectionHeader from './SectionHeader'
 
 const HOURS = [
-  { days: 'Monday – Sunday',  time: 'Open 24 Hours' },
+  { label: 'WhatsApp Orders', time: 'Open 24 Hours (Mon – Sun)' },
+  { label: 'In-Store Visits', time: 'Mon – Sun · Message ahead to confirm' },
 ]
 
 export default function Visit() {
@@ -12,47 +22,47 @@ export default function Visit() {
       style={{
         background: `
           radial-gradient(ellipse 80% 60% at 50% 100%, rgba(212,168,67,0.08) 0%, transparent 70%),
-          linear-gradient(180deg, #0e0c09 0%, #1a1610 100%)
-        `
+          linear-gradient(180deg, var(--noir-900) 0%, var(--noir-800) 100%)
+        `,
       }}
     >
       <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <p className="font-body text-[0.65rem] tracking-[0.3em] uppercase text-[#d4a843] mb-4">
-            Come See Us
-          </p>
-          <h2 className="font-display text-4xl md:text-5xl font-light text-[#fdf8ef] mb-6 text-balance">
-            Visit <span className="text-gold-gradient italic">Eimaan Maison</span>
-          </h2>
-          <div className="gold-divider w-24 mx-auto" />
-        </div>
+        <SectionHeader
+          eyebrow="Come See Us"
+          title={
+            <>
+              Visit <span className="text-gold-gradient italic">Eimaan Maison</span>
+            </>
+          }
+        />
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Left: contact info */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             {/* Address */}
             <div className="glass-card p-7">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 border border-[rgba(212,168,67,0.3)] flex items-center justify-center text-[#d4a843] flex-shrink-0">
-                  <MapPin size={18} />
+                <div className="w-10 h-10 border border-gold-400/30 flex items-center justify-center text-gold-400 flex-shrink-0">
+                  <MapPin size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="font-body text-[0.6rem] tracking-[0.25em] uppercase text-[#e8c45d] mb-2">Address</p>
-                  <p className="font-display text-lg text-[#fdf8ef] leading-relaxed">
+                  <p className="font-body text-xs tracking-[0.2em] uppercase text-gold-300 mb-2">
+                    Address
+                  </p>
+                  <p className="font-display text-lg text-cream-100 leading-relaxed">
                     No. 12, Sabuwar Kasuwa<br />
                     Katsina, Katsina State<br />
                     Nigeria
                   </p>
                   <a
-                    href="https://maps.google.com/?q=Sabuwar+Kasuwa+Katsina+Nigeria"
+                    href={MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     id="visit-maps-link"
                     aria-label="Get directions to Eimaan Maison on Google Maps (opens in new tab)"
-                    className="inline-flex items-center gap-1 mt-3 font-body text-[0.7rem] tracking-widest uppercase text-[#e8c45d] hover:text-[#f3dc9a] transition-colors"
+                    className="inline-flex items-center gap-1.5 mt-2 min-h-11 py-2 font-body text-xs tracking-widest uppercase text-gold-300 hover:text-gold-200 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400 rounded-sm"
                   >
-                    Get Directions <ExternalLink size={11} />
+                    Get Directions <ExternalLink size={12} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -61,15 +71,20 @@ export default function Visit() {
             {/* Hours */}
             <div className="glass-card p-7">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 border border-[rgba(212,168,67,0.3)] flex items-center justify-center text-[#d4a843] flex-shrink-0">
-                  <Clock size={18} />
+                <div className="w-10 h-10 border border-gold-400/30 flex items-center justify-center text-gold-400 flex-shrink-0">
+                  <Clock size={18} aria-hidden="true" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-body text-[0.6rem] tracking-[0.25em] uppercase text-[#e8c45d] mb-3">Opening Hours</p>
+                  <p className="font-body text-xs tracking-[0.2em] uppercase text-gold-300 mb-3">
+                    Hours &amp; Availability
+                  </p>
                   {HOURS.map(h => (
-                    <div key={h.days} className="flex justify-between items-center py-2 border-b border-[rgba(212,168,67,0.08)] last:border-0">
-                      <span className="font-body text-xs text-[#fdf8ef]/75">{h.days}</span>
-                      <span className={`font-display text-sm ${h.time === 'Closed' ? 'text-[#fdf8ef]/40' : 'text-[#fdf8ef]'}`}>{h.time}</span>
+                    <div
+                      key={h.label}
+                      className="flex flex-wrap justify-between items-center gap-2 py-2.5 border-b border-gold-400/10 last:border-0"
+                    >
+                      <span className="font-body text-sm text-cream-100/80">{h.label}</span>
+                      <span className="font-display text-base text-cream-100">{h.time}</span>
                     </div>
                   ))}
                 </div>
@@ -77,61 +92,84 @@ export default function Visit() {
             </div>
 
             {/* Contact details */}
-            <div className="glass-card p-7 space-y-5">
-              <p className="font-body text-[0.6rem] tracking-[0.25em] uppercase text-[#e8c45d]">Contact</p>
+            <div className="glass-card p-7 space-y-3">
+              <p className="font-body text-xs tracking-[0.2em] uppercase text-gold-300 mb-2">
+                Contact
+              </p>
               <a
-                href="tel:+2348064474739"
+                href={`tel:${PHONE_NUMBER}`}
                 id="visit-phone-link"
-                aria-label="Call Eimaan Maison at +234 806 447 4739"
-                className="flex items-center gap-3 group p-1 -m-1 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a843] active:scale-[0.99] transition-transform"
+                aria-label={`Call Eimaan Maison at ${PHONE_DISPLAY}`}
+                className="flex items-center gap-3 group min-h-11 py-1.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
               >
-                <div className="w-9 h-9 border border-[rgba(212,168,67,0.25)] flex items-center justify-center text-[#d4a843] group-hover:bg-[rgba(212,168,67,0.08)] transition-colors">
-                  <Phone size={15} />
+                <div className="w-9 h-9 border border-gold-400/25 flex items-center justify-center text-gold-400 group-hover:bg-gold-400/10 transition-colors flex-shrink-0">
+                  <Phone size={15} aria-hidden="true" />
                 </div>
-                <span className="font-display text-base text-[#fdf8ef] group-hover:text-[#d4a843] transition-colors">
-                  +234 806 447 4739
-                </span>
-              </a>
-              <a
-                href="mailto:eimaanmaison@gmail.com"
-                id="visit-email-link"
-                aria-label="Send an email to eimaanmaison@gmail.com"
-                className="flex items-center gap-3 group p-1 -m-1 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a843] active:scale-[0.99] transition-transform"
-              >
-                <div className="w-9 h-9 border border-[rgba(212,168,67,0.25)] flex items-center justify-center text-[#d4a843] group-hover:bg-[rgba(212,168,67,0.08)] transition-colors">
-                  <Mail size={15} />
+                <div>
+                  <span className="block font-body text-xs uppercase tracking-wider text-cream-100/60">
+                    Call
+                  </span>
+                  <span className="font-display text-base text-cream-100 group-hover:text-gold-400 transition-colors">
+                    {PHONE_DISPLAY}
+                  </span>
                 </div>
-                <span className="font-body text-xs text-[#fdf8ef]/85 group-hover:text-[#d4a843] transition-colors break-all">
-                  eimaanmaison@gmail.com
-                </span>
               </a>
+
               <a
-                href="https://wa.me/2348138933237"
+                href={waLink()}
                 target="_blank"
                 rel="noopener noreferrer"
                 id="visit-whatsapp-link"
                 aria-label="Chat with Eimaan Maison on WhatsApp (opens in new tab)"
-                className="flex items-center gap-3 group p-1 -m-1 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#d4a843] active:scale-[0.99] transition-transform"
+                className="flex items-center gap-3 group min-h-11 py-1.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
               >
-                <div className="w-9 h-9 border border-[rgba(212,168,67,0.25)] flex items-center justify-center text-[#d4a843] group-hover:bg-[rgba(212,168,67,0.08)] transition-colors">
-                  <MessageCircle size={15} />
+                <div className="w-9 h-9 border border-gold-400/25 flex items-center justify-center text-gold-400 group-hover:bg-gold-400/10 transition-colors flex-shrink-0">
+                  <MessageCircle size={15} aria-hidden="true" />
                 </div>
-                <span className="font-display text-base text-[#fdf8ef] group-hover:text-[#d4a843] transition-colors">
-                  WhatsApp Us
-                </span>
+                <div>
+                  <span className="block font-body text-xs uppercase tracking-wider text-cream-100/60">
+                    WhatsApp (24/7 Orders)
+                  </span>
+                  <span className="font-display text-base text-cream-100 group-hover:text-gold-400 transition-colors">
+                    {PHONE_DISPLAY}
+                  </span>
+                </div>
+              </a>
+
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                id="visit-email-link"
+                aria-label={`Send an email to ${EMAIL_ADDRESS}`}
+                className="flex items-center gap-3 group min-h-11 py-1.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
+              >
+                <div className="w-9 h-9 border border-gold-400/25 flex items-center justify-center text-gold-400 group-hover:bg-gold-400/10 transition-colors flex-shrink-0">
+                  <Mail size={15} aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="block font-body text-xs uppercase tracking-wider text-cream-100/60">
+                    Email
+                  </span>
+                  <span className="font-body text-sm text-cream-100/85 group-hover:text-gold-400 transition-colors break-all">
+                    {EMAIL_ADDRESS}
+                  </span>
+                </div>
               </a>
             </div>
           </div>
 
-          {/* Right: embedded map */}
-          <div className="h-full min-h-[400px]">
-            <div className="glass-card overflow-hidden h-full min-h-[400px]">
+          {/* Right: dark-styled embedded map */}
+          <div className="h-full min-h-[420px]">
+            <div className="glass-card overflow-hidden h-full min-h-[420px]">
               <iframe
                 title="Eimaan Maison Location — Katsina, Nigeria"
-                src="https://maps.google.com/maps?q=Sabuwar+Kasuwa,Katsina,Nigeria&output=embed&z=14"
+                src={MAPS_EMBED_URL}
                 width="100%"
                 height="100%"
-                style={{ minHeight: '400px', border: 0, filter: 'grayscale(0.4) contrast(1.1)' }}
+                style={{
+                  minHeight: '420px',
+                  border: 0,
+                  filter: 'invert(0.9) hue-rotate(180deg) grayscale(0.3) contrast(0.9)',
+                }}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

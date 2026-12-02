@@ -22,6 +22,7 @@
   --cream-200: #faf0db;
 
   /* Noir */
+  --noir-950: #0a0805;
   --noir-900: #0e0c09;
   --noir-800: #1a1610;
   --noir-700: #251f16;
@@ -55,6 +56,18 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  /* Lightweight static grain pattern (avoids fixed full-screen compositing) */
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+@media (pointer: coarse), (prefers-reduced-transparency: reduce) {
+  body {
+    background-image: none;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
 /* ─────────────────────────────────────────────
@@ -70,19 +83,6 @@ body {
 ::selection {
   background: var(--gold-500);
   color: var(--noir-900);
-}
-
-/* ─────────────────────────────────────────────
-   Film-grain texture overlay
-───────────────────────────────────────────── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.3;
 }
 
 /* ─────────────────────────────────────────────
@@ -103,7 +103,7 @@ body::before {
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(212, 168, 67, 0.12);
+    border: 1px solid rgba(212, 168, 67, 0.14);
   }
 
   /* Gold horizontal divider */
@@ -124,18 +124,20 @@ body::before {
     width: 0;
     height: 1px;
     background: var(--gold-400);
-    transition: width 0.35s var(--ease-silk);
+    transition: width 0.25s var(--ease-silk);
   }
-  .hover-line:hover::after {
+  .hover-line:hover::after,
+  .hover-line[aria-current='location']::after {
     width: 100%;
   }
 
   /* Primary gold button */
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 px-8 py-3 text-xs font-medium tracking-widest uppercase transition-all duration-200 select-none;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 min-h-11 text-xs font-medium tracking-widest uppercase select-none;
     background: var(--gradient-gold);
     color: var(--noir-900);
     font-family: 'Jost', sans-serif;
+    transition: transform 0.2s var(--ease-silk), box-shadow 0.2s var(--ease-silk);
   }
   .btn-gold:hover {
     transform: translateY(-2px);
@@ -152,10 +154,11 @@ body::before {
 
   /* Ghost/outline button */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-8 py-3 text-xs font-medium tracking-widest uppercase bg-transparent transition-all duration-200 select-none;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3 min-h-11 text-xs font-medium tracking-widest uppercase bg-transparent select-none;
     color: var(--gold-300);
     border: 1px solid rgba(212, 168, 67, 0.4);
     font-family: 'Jost', sans-serif;
+    transition: transform 0.2s var(--ease-silk), background-color 0.2s var(--ease-silk), border-color 0.2s var(--ease-silk);
   }
   .btn-ghost:hover {
     background: rgba(212, 168, 67, 0.08);
@@ -173,7 +176,7 @@ body::before {
 
   /* Section padding helper */
   .section-pad {
-    padding-block: clamp(4rem, 8vw, 8rem);
+    padding-block: clamp(4rem, 7vw, 7rem);
   }
 
   /* Text balance */
@@ -181,13 +184,11 @@ body::before {
     text-wrap: balance;
   }
 
-  /* Animation delay utilities */
+  /* Animation delay utilities (50ms steps, max 200ms) */
+  .delay-50  { animation-delay: 0.05s; }
   .delay-100 { animation-delay: 0.1s; }
+  .delay-150 { animation-delay: 0.15s; }
   .delay-200 { animation-delay: 0.2s; }
-  .delay-300 { animation-delay: 0.3s; }
-  .delay-400 { animation-delay: 0.4s; }
-  .delay-500 { animation-delay: 0.5s; }
-  .delay-600 { animation-delay: 0.6s; }
 }
 
 /* ─────────────────────────────────────────────
