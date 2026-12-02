@@ -5,11 +5,11 @@ import {
   useEffect,
   useMemo,
   useReducer,
-  useRef,
   useState,
   type ReactNode,
 } from 'react'
 import { PRODUCTS, type Product } from '../data/products'
+import { trackEvent } from './analytics'
 import { priceToNumber } from './format'
 
 const STORAGE_KEY = 'em-cart-v1'
@@ -76,6 +76,7 @@ interface CartContextValue {
   lines: CartLine[]
   count: number
   subtotal: number
+  hydrated: boolean
   isOpen: boolean
   open: () => void
   close: () => void
@@ -89,6 +90,7 @@ const CartContext = createContext<CartContextValue>({
   lines: [],
   count: 0,
   subtotal: 0,
+  hydrated: false,
   isOpen: false,
   open: () => {},
   close: () => {},
@@ -101,7 +103,7 @@ const CartContext = createContext<CartContextValue>({
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [] })
   const [isOpen, setIsOpen] = useState(false)
-  const hasHydratedRef = useRef(false)
+  const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
     try {
@@ -127,24 +129,32 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage read errors
     } finally {
-      hasHydratedRef.current = true
+      setHydrated(true)
     }
   }, [])
 
   useEffect(() => {
-    if (!hasHydratedRef.current) return
+    if (!hydrated) return
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items))
     } catch {
       // Ignore storage write errors
     }
-  }, [state.items])
+  }, [state.items, hydrated])
 
   const open = useCallback(() => setIsOpen(true), [])
   const close = useCallback(() => setIsOpen(false), [])
 
   const add = useCallback((id: string, qty = 1) => {
     dispatch({ type: 'add', id, qty })
+    const product = PRODUCT_MAP.get(id)
+    if (product) {
+      trackEvent('add_to_cart', {
+        currency: 'NGN',
+        value: priceToNumber(product.price) * qty,
+        items: [{ item_id: product.item_id, item_name: product.name, quantity: qty }],
+      })
+    }
   }, [])
 
   const setQty = useCallback((id: string, qty: number) => {
@@ -183,6 +193,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       lines,
       count,
       subtotal,
+      hydrated,
       isOpen,
       open,
       close,
@@ -191,7 +202,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
     }),
-    [lines, count, subtotal, isOpen, open, close, add, setQty, remove, clear]
+    [lines, count, subtotal, hydrated, isOpen, open, close, add, setQty, remove, clear]
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

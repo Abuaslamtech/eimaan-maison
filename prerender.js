@@ -13,14 +13,63 @@ const DEFAULT_DESC =
   '<meta name="description" content="Eimaan Maison is a luxury skincare and beauty brand offering thoughtfully formulated skincare, personalized consultations, premium fragrances, and curated luxury essentials in Katsina, Nigeria." />'
 const DEFAULT_ROBOTS = '<meta name="robots" content="index, follow" />'
 
+function buildShopJsonLd() {
+  const feedPath = toAbsolute('public/products-feed.jsonl')
+  if (!fs.existsSync(feedPath)) return ''
+
+  const products = fs
+    .readFileSync(feedPath, 'utf-8')
+    .split('\n')
+    .filter(Boolean)
+    .map(line => JSON.parse(line))
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Eimaan Maison Products',
+    itemListElement: products.map((p, idx) => {
+      const numericPrice = Number.parseFloat(p.price)
+      return {
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Product',
+          name: p.title,
+          description: p.description,
+          image: p.image_url,
+          sku: p.item_id,
+          brand: { '@type': 'Brand', name: p.brand },
+          offers: {
+            '@type': 'Offer',
+            url: 'https://eimaanmaison.atlabx.com/shop',
+            priceCurrency: 'NGN',
+            price: Number.isFinite(numericPrice) ? numericPrice : 0,
+            availability:
+              p.availability === 'in_stock'
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock',
+          },
+        },
+      }
+    }),
+  }
+
+  return `<script type="application/ld+json">${JSON.stringify(itemList)}</script>\n  </head>`
+}
+
 function applyRouteMeta(html, route) {
   if (route === '/shop') {
-    return html
+    let out = html
       .replace(DEFAULT_TITLE, '<title>Shop All Products | Eimaan Maison</title>')
       .replace(
         DEFAULT_DESC,
         '<meta name="description" content="Browse all Eimaan Maison skincare essentials and concentrated alcohol-free perfume oils. Order online for nationwide delivery across Nigeria or free Katsina pickup." />'
       )
+    const jsonLd = buildShopJsonLd()
+    if (jsonLd) {
+      out = out.replace('</head>', jsonLd)
+    }
+    return out
   }
 
   if (route === '/checkout') {

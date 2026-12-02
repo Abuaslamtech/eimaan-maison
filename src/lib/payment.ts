@@ -1,5 +1,5 @@
 export const BANK_DETAILS = {
   bankName: 'Moniepoint',
   accountName: 'Eimaan Maison Enterprises',
-  accountNumber: '66102187560',
+  accountNumber: '6610218760',
 } as const

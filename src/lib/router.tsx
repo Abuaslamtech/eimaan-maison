@@ -19,13 +19,21 @@ export function normalizePath(p: string): string {
   return withoutQueryOrHash
 }
 
+function extractSearch(to: string): string {
+  const withoutHash = to.split('#')[0] || ''
+  const qIndex = withoutHash.indexOf('?')
+  return qIndex === -1 ? '' : withoutHash.slice(qIndex)
+}
+
 interface RouterContextValue {
   path: string
+  search: string
   navigate: (to: string) => void
 }
 
 const RouterContext = createContext<RouterContextValue>({
   path: '/',
+  search: '',
   navigate: () => {},
 })
 
@@ -36,10 +44,14 @@ interface RouterProviderProps {
 
 export function RouterProvider({ initialPath, children }: RouterProviderProps) {
   const [path, setPath] = useState(() => normalizePath(initialPath))
+  const [search, setSearch] = useState(() =>
+    typeof window !== 'undefined' ? window.location.search : ''
+  )
 
   useEffect(() => {
     const onPopState = () => {
       setPath(normalizePath(window.location.pathname))
+      setSearch(window.location.search)
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
@@ -49,12 +61,14 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
     (to: string) => {
       if (typeof window === 'undefined') return
 
-      const [rawPath, hash] = to.split('#')
-      const targetPath = normalizePath(rawPath || path)
+      const [rawPathAndQuery, hash] = to.split('#')
+      const targetPath = normalizePath(rawPathAndQuery || path)
+      const targetSearch = extractSearch(to)
 
-      if (targetPath !== path) {
+      if (targetPath !== path || targetSearch !== search) {
         window.history.pushState(null, '', to)
         setPath(targetPath)
+        setSearch(targetSearch)
         if (hash) {
           window.requestAnimationFrame(() => {
             document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
@@ -72,15 +86,15 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
         document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
       } else {
         if (window.location.pathname !== targetPath || window.location.hash) {
-          window.history.pushState(null, '', targetPath)
+          window.history.pushState(null, '', `${targetPath}${targetSearch}`)
         }
         window.scrollTo({ top: 0, behavior: 'smooth' })
       }
     },
-    [path]
+    [path, search]
   )
 
-  const value = useMemo(() => ({ path, navigate }), [path, navigate])
+  const value = useMemo(() => ({ path, search, navigate }), [path, search, navigate])
 
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>
 }

@@ -1,5 +1,6 @@
 import { BookOpen, ShoppingBag, ChevronDown } from 'lucide-react'
 import { waLink } from '../lib/contact'
+import { Link } from '../lib/router'
 
 export default function Hero() {
   return (
@@ -54,15 +55,15 @@ export default function Hero() {
             <BookOpen size={15} aria-hidden="true" />
             Book a Consultation
           </a>
-          <a
-            href="#skincare"
+          <Link
+            to="/shop"
             id="hero-explore-cta"
-            aria-label="Explore our luxury skincare collection"
+            aria-label="Shop our skincare and fragrance collection"
             className="btn-ghost"
           >
             <ShoppingBag size={15} aria-hidden="true" />
-            Explore Collection
-          </a>
+            Shop Collection
+          </Link>
         </div>
       </div>
 

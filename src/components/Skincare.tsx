@@ -1,6 +1,6 @@
-import { MessageCircle } from 'lucide-react'
+import { ShoppingBag } from 'lucide-react'
 import { PRODUCTS } from '../data/products'
-import { waLink } from '../lib/contact'
+import { Link } from '../lib/router'
 import SectionHeader from './SectionHeader'
 import ProductCard from './ProductCard'
 
@@ -35,17 +35,14 @@ export default function Skincare() {
 
         {/* CTA */}
         <div className="text-center">
-          <a
-            href={waLink("Hi Eimaan Maison, I'd like to explore your full skincare collection.")}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/shop?category=skincare"
             id="skincare-shop-cta"
-            aria-label="Shop our full skincare collection on WhatsApp (opens in new tab)"
             className="btn-gold"
           >
-            <MessageCircle size={15} aria-hidden="true" />
-            Shop on WhatsApp
-          </a>
+            <ShoppingBag size={15} aria-hidden="true" />
+            View All Skincare
+          </Link>
         </div>
       </div>
     </section>

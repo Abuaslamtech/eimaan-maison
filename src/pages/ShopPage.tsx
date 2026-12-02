@@ -1,21 +1,45 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { PRODUCTS, type Product } from '../data/products'
+import { useRouter } from '../lib/router'
 import ProductCard from '../components/ProductCard'
 import SectionHeader from '../components/SectionHeader'
 
 type CategoryFilter = 'all' | Product['category']
 
-const CATEGORIES: { id: CategoryFilter; label: string }[] = [
+const ALL_CATEGORIES: { id: CategoryFilter; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'skincare', label: 'Skincare' },
   { id: 'fragrance', label: 'Fragrance' },
   { id: 'gifting', label: 'Gifting' },
 ]
 
+const CATEGORIES = ALL_CATEGORIES.filter(
+  c => c.id === 'all' || PRODUCTS.some(p => p.category === c.id)
+)
+
+function parseCategory(search: string): CategoryFilter {
+  const params = new URLSearchParams(search)
+  const raw = params.get('category')
+  if (raw && CATEGORIES.some(c => c.id === raw)) {
+    return raw as CategoryFilter
+  }
+  return 'all'
+}
+
 export default function ShopPage() {
-  const [category, setCategory] = useState<CategoryFilter>('all')
+  const { search, navigate } = useRouter()
+  const [category, setCategory] = useState<CategoryFilter>(() => parseCategory(search))
   const [query, setQuery] = useState('')
+
+  useEffect(() => {
+    setCategory(parseCategory(search))
+  }, [search])
+
+  const selectCategory = (next: CategoryFilter) => {
+    setCategory(next)
+    navigate(next === 'all' ? '/shop' : `/shop?category=${next}`)
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -60,7 +84,7 @@ export default function ShopPage() {
                   key={cat.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setCategory(cat.id)}
+                  onClick={() => selectCategory(cat.id)}
                   className={`min-h-11 px-5 py-2 font-body text-xs tracking-widest uppercase transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 ${
                     active
                       ? 'bg-gold-400 text-noir-900 font-medium'
@@ -119,7 +143,7 @@ export default function ShopPage() {
             <button
               type="button"
               onClick={() => {
-                setCategory('all')
+                selectCategory('all')
                 setQuery('')
               }}
               className="btn-ghost"

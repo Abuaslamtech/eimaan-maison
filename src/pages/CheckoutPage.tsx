@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { MapPin, ShoppingBag, Store, Truck } from 'lucide-react'
 import {
+  DELIVERY_DISCLAIMER,
   DELIVERY_STATE_GROUPS,
   DELIVERY_ZONES,
   deliveryFee,
   PICKUP_ADDRESS,
   type DeliveryMethod,
 } from '../data/delivery'
+import { trackEvent } from '../lib/analytics'
 import { useCart } from '../lib/cart'
 import { formatNaira } from '../lib/format'
 import { generateOrderRef, type Order } from '../lib/order'
@@ -15,6 +17,7 @@ import OrderSummary from '../components/checkout/OrderSummary'
 import PaymentView from '../components/checkout/PaymentView'
 
 const LAST_ORDER_KEY = 'em-last-order'
+const ORDER_TTL_MS = 48 * 60 * 60 * 1000
 const NG_PHONE_RE = /^(\+?234|0)[789][01]\d{8}$/
 
 interface FormErrors {
@@ -30,8 +33,9 @@ const inputBase =
   'w-full min-h-11 px-3.5 py-2.5 bg-noir-800/80 border text-sm font-body text-cream-100 placeholder:text-cream-100/40 focus:outline-none focus:ring-1 focus:ring-gold-400'
 
 export default function CheckoutPage() {
-  const { lines, subtotal, clear } = useCart()
+  const { lines, subtotal, hydrated, clear } = useCart()
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null)
+  const trackedCheckoutRef = useRef(false)
 
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -53,19 +57,38 @@ export default function CheckoutPage() {
   const termsRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (lines.length > 0) return
+    if (!hydrated) return
+    if (lines.length > 0) {
+      if (!trackedCheckoutRef.current) {
+        trackedCheckoutRef.current = true
+        trackEvent('begin_checkout', {
+          currency: 'NGN',
+          value: subtotal,
+          items: lines.map(l => ({
+            item_id: l.product.item_id,
+            item_name: l.product.name,
+            quantity: l.qty,
+          })),
+        })
+      }
+      return
+    }
     try {
       const raw = window.localStorage.getItem(LAST_ORDER_KEY)
       if (raw) {
         const parsed = JSON.parse(raw) as Order
-        if (parsed && typeof parsed.ref === 'string' && Array.isArray(parsed.lines)) {
+        const createdMs = Date.parse(parsed?.createdAt ?? '')
+        const isFresh = Number.isFinite(createdMs) && Date.now() - createdMs < ORDER_TTL_MS
+        if (parsed && typeof parsed.ref === 'string' && Array.isArray(parsed.lines) && isFresh) {
           setPlacedOrder(parsed)
+        } else {
+          window.localStorage.removeItem(LAST_ORDER_KEY)
         }
       }
     } catch {
       // Ignore storage errors
     }
-  }, [lines.length])
+  }, [hydrated, lines, subtotal])
 
   const fee = deliveryFee(method, state)
   const total = subtotal + fee
@@ -150,6 +173,19 @@ export default function CheckoutPage() {
       // Ignore storage errors
     }
 
+    trackEvent('purchase', {
+      transaction_id: order.ref,
+      currency: 'NGN',
+      value: order.total,
+      shipping: order.fee,
+      items: order.lines.map(l => ({
+        item_id: l.item_id,
+        item_name: l.name,
+        quantity: l.qty,
+        price: l.unitPrice,
+      })),
+    })
+
     clear()
     setPlacedOrder(order)
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -164,7 +200,16 @@ export default function CheckoutPage() {
       }}
     >
       <div className="max-w-6xl mx-auto px-6">
-        {placedOrder && lines.length === 0 ? (
+        {!hydrated ? (
+          <div className="glass-card p-10 max-w-md mx-auto text-center">
+            <p className="font-body text-xs uppercase tracking-[0.2em] text-gold-300 mb-2">
+              Loading Checkout
+            </p>
+            <p className="font-body text-sm text-cream-100/70">
+              Preparing your cart and delivery options...
+            </p>
+          </div>
+        ) : placedOrder && lines.length === 0 ? (
           <PaymentView order={placedOrder} onClearOrder={clearStoredOrder} />
         ) : lines.length === 0 ? (
           <div className="glass-card p-12 text-center max-w-md mx-auto">
@@ -425,6 +470,9 @@ export default function CheckoutPage() {
                           className={`${inputBase} border-gold-400/25 focus:border-gold-400`}
                         />
                       </div>
+                      <p className="font-body text-xs text-cream-100/60">
+                        {DELIVERY_DISCLAIMER}
+                      </p>
                     </div>
                   )}
 

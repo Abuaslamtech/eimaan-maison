@@ -12,7 +12,8 @@ export default function Navbar() {
   const [showTop, setShowTop] = useState(false)
 
   const { path } = useRouter()
-  const { count, open: openCart } = useCart()
+  const { count, isOpen: cartOpen, open: openCart } = useCart()
+  const stickyBarVisible = count > 0 && !cartOpen && path !== '/checkout'
 
   const toggleRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLDivElement>(null)
@@ -254,7 +255,9 @@ export default function Navbar() {
           type="button"
           aria-label="Back to top"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-8 right-8 z-40 w-11 h-11 flex items-center justify-center bg-gold-400 text-noir-900 shadow-lg hover:bg-gold-300 transition-[transform,background-color] duration-200 hover:-translate-y-1 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-noir-900 focus-visible:ring-gold-400"
+          className={`fixed right-4 sm:right-8 z-40 w-11 h-11 flex items-center justify-center bg-gold-400 text-noir-900 shadow-lg hover:bg-gold-300 transition-[transform,background-color,bottom] duration-200 hover:-translate-y-1 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-noir-900 focus-visible:ring-gold-400 ${
+            stickyBarVisible ? 'bottom-24 sm:bottom-8' : 'bottom-8'
+          }`}
         >
           <ChevronUp size={18} aria-hidden="true" />
         </button>

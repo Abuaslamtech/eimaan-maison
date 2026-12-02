@@ -176,7 +176,7 @@ export default function PaymentView({ order, onClearOrder }: PaymentViewProps) {
               onClick={handleContinueShopping}
               className="btn-ghost flex-1"
             >
-              Continue shopping
+              Start a new order
             </button>
             <button
               type="button"

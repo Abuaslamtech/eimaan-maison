@@ -1,4 +1,4 @@
-import type { DeliveryMethod } from '../../data/delivery'
+import { DELIVERY_DISCLAIMER, type DeliveryMethod } from '../../data/delivery'
 import type { CartLine } from '../../lib/cart'
 import { formatNaira } from '../../lib/format'
 
@@ -69,6 +69,11 @@ export default function OrderSummary({
           </span>
           <span className="font-display text-2xl text-gold-300">{formatNaira(total)}</span>
         </div>
+        {method === 'delivery' && (
+          <p className="font-body text-xs text-cream-100/55 pt-1 leading-relaxed">
+            {DELIVERY_DISCLAIMER}
+          </p>
+        )}
       </div>
     </aside>
   )

@@ -53,10 +53,13 @@ const NORTH_WEST_STATES = new Set([
 
 export const DELIVERY_ZONES = {
   pickup: { label: 'In-store pickup (Katsina)', fee: 0 },
-  katsina: { label: 'Katsina State', fee: 1500, eta: 'Same / next day' },
-  northWest: { label: 'North-West Nigeria', fee: 3500, eta: '1–3 days' },
-  restOfNigeria: { label: 'Rest of Nigeria', fee: 5000, eta: '2–4 days' },
+  katsina: { label: 'Katsina State', fee: 1000, eta: 'Same / next day' },
+  northWest: { label: 'North-West Nigeria', fee: 2500, eta: '1–3 days' },
+  restOfNigeria: { label: 'Rest of Nigeria', fee: 4000, eta: '2–4 days' },
 } as const
+
+export const DELIVERY_DISCLAIMER =
+  'Delivery fees are estimates and subject to change based on package weight or exact location.'
 
 export const DELIVERY_STATE_GROUPS = [
   {
