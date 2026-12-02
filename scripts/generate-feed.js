@@ -93,6 +93,23 @@ function generateOpenAIRecord(product) {
   return record
 }
 
+function generateGoogleMerchantRecord(product) {
+  const availability = product.availability === 'pre_order' ? 'preorder' : product.availability
+  return {
+    id: String(product.item_id),
+    title: String(product.title).slice(0, 150),
+    description: String(product.description).slice(0, 5000),
+    link: String(product.url),
+    image_link: String(product.image_url),
+    availability: String(availability),
+    price: String(product.price),
+    brand: String(product.brand),
+    condition: String(product.condition || 'new'),
+    identifier_exists: 'no',
+    google_product_category: String(product.product_category || ''),
+  }
+}
+
 function escapeCsvCell(val) {
   if (val === undefined || val === null) return ''
   let str = typeof val === 'object' ? JSON.stringify(val) : String(val)
@@ -157,6 +174,28 @@ async function main() {
   }
   const csvContent = csvRows.join('\n') + '\n'
 
+  // 2b. Generate Google Merchant Center CSV content
+  const gmcHeaders = [
+    'id',
+    'title',
+    'description',
+    'link',
+    'image_link',
+    'availability',
+    'price',
+    'brand',
+    'condition',
+    'identifier_exists',
+    'google_product_category',
+  ]
+  const gmcRows = [gmcHeaders.join(',')]
+  for (const prod of products) {
+    const rec = generateGoogleMerchantRecord(prod)
+    const row = gmcHeaders.map(h => escapeCsvCell(rec[h]))
+    gmcRows.push(row.join(','))
+  }
+  const gmcCsvContent = gmcRows.join('\n') + '\n'
+
   // 3. Generate Gzip compressed JSONL
   const jsonlGzBuffer = zlib.gzipSync(Buffer.from(jsonlContent, 'utf-8'))
 
@@ -178,14 +217,19 @@ async function main() {
     const jsonlGzPath = path.join(dir, 'products-feed.jsonl.gz')
     fs.writeFileSync(jsonlGzPath, jsonlGzBuffer)
 
-    // Write .csv
+    // Write .csv (OpenAI)
     const csvPath = path.join(dir, 'products-feed.csv')
     fs.writeFileSync(csvPath, csvContent, 'utf-8')
+
+    // Write google-merchant-feed.csv (Google Merchant Center)
+    const gmcCsvPath = path.join(dir, 'google-merchant-feed.csv')
+    fs.writeFileSync(gmcCsvPath, gmcCsvContent, 'utf-8')
 
     console.log(`✅ Feeds written to ${path.relative(rootDir, dir)}:`)
     console.log(`   - products-feed.jsonl (${jsonlLines.length} products, ${(Buffer.byteLength(jsonlContent) / 1024).toFixed(2)} KB)`)
     console.log(`   - products-feed.jsonl.gz (${(jsonlGzBuffer.length / 1024).toFixed(2)} KB)`)
     console.log(`   - products-feed.csv (${(Buffer.byteLength(csvContent) / 1024).toFixed(2)} KB)`)
+    console.log(`   - google-merchant-feed.csv (${(Buffer.byteLength(gmcCsvContent) / 1024).toFixed(2)} KB)`)
   }
 
   console.log(`\n🎉 Product Feed successfully generated with ${products.length} products!`)
@@ -193,6 +237,8 @@ async function main() {
   console.log(`  🔗 https://eimaanmaison.atlabx.com/products-feed.jsonl`)
   console.log(`  🔗 https://eimaanmaison.atlabx.com/products-feed.jsonl.gz`)
   console.log(`  🔗 https://eimaanmaison.atlabx.com/products-feed.csv`)
+  console.log(`Direct Hosted URL for Google Merchant Center:`)
+  console.log(`  🔗 https://eimaanmaison.atlabx.com/google-merchant-feed.csv`)
 }
 
 main().catch(err => {
