@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Check, MessageCircle, ShoppingBag } from 'lucide-react'
+import { ArrowUpRight, Check, ShoppingBag } from 'lucide-react'
 import type { Product } from '../data/products'
 import { useCart } from '../lib/cart'
-import { waLink } from '../lib/contact'
 import { formatPrice } from '../lib/format'
 
 interface ProductCardProps {
@@ -15,10 +14,6 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   const badge = product.tag ?? product.type
   const inStock = product.availability === 'in_stock'
-  const message =
-    product.category === 'fragrance'
-      ? `Hi Eimaan Maison, I'd like to order ${product.name} (${formatPrice(product.price)}).`
-      : `Hi Eimaan Maison, I'd like to order ${product.name} (${formatPrice(product.price)}).`
 
   useEffect(() => {
     if (!added) return
@@ -57,9 +52,6 @@ export default function ProductCard({ product }: ProductCardProps) {
             </span>
           </div>
         )}
-        <span className="absolute bottom-3 right-3 font-body text-[11px] tracking-widest uppercase text-cream-100/90 bg-noir-950/80 border border-gold-400/25 px-2.5 py-1">
-          View details
-        </span>
         <div
           className="absolute inset-0 bg-gradient-to-t from-noir-900/60 to-transparent opacity-50 group-hover:opacity-70 transition-opacity duration-200 pointer-events-none"
           aria-hidden="true"
@@ -88,17 +80,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         )}
 
         <p className="font-body text-sm text-cream-100/80 leading-relaxed mb-5 flex-1">
-          {product.desc}{' '}
-          <button
-            type="button"
-            onClick={() => openProduct(product)}
-            className="text-gold-300 hover:text-gold-200 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400 rounded-sm"
-          >
-            Full details
-          </button>
+          {product.desc}
         </p>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1.5">
           <button
             type="button"
             disabled={!inStock}
@@ -124,16 +109,14 @@ export default function ProductCard({ product }: ProductCardProps) {
             )}
           </button>
 
-          <a
-            href={waLink(message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Order ${product.name} on WhatsApp (opens in new tab)`}
-            className="inline-flex items-center justify-center gap-1.5 min-h-11 py-2 font-body text-xs tracking-widest uppercase text-cream-100/70 hover:text-gold-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400 rounded-sm"
+          <button
+            type="button"
+            onClick={() => openProduct(product)}
+            className="inline-flex items-center justify-center gap-1.5 min-h-11 py-2 font-body text-xs tracking-widest uppercase text-cream-100/75 hover:text-gold-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400 rounded-sm"
           >
-            <MessageCircle size={13} aria-hidden="true" />
-            Order on WhatsApp
-          </a>
+            View Details
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </button>
         </div>
       </div>
 
