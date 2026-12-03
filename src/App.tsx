@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar'
 import CartDrawer from './components/CartDrawer'
+import ProductDetailModal from './components/ProductDetailModal'
 import StickyCartBar from './components/StickyCartBar'
 import Footer from './components/Footer'
 import { CartProvider } from './lib/cart'
@@ -35,6 +36,7 @@ function AppShell() {
       <Footer />
       <StickyCartBar />
       <CartDrawer />
+      <ProductDetailModal />
     </>
   )
 }

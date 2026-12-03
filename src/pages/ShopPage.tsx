@@ -130,7 +130,7 @@ export default function ShopPage() {
 
         {/* Product Grid */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {filtered.map(product => (
               <ProductCard key={product.item_id} product={product} />
             ))}

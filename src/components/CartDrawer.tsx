@@ -119,7 +119,7 @@ export default function CartDrawer() {
         ) : (
           <>
             <ul className="flex-1 overflow-y-auto px-6 py-4 divide-y divide-gold-400/10">
-              {lines.map(({ product, qty, unitPrice, lineTotal }) => (
+              {lines.map(({ product, qty, unitPrice, lineTotal, isWholesale, wholesalePrice, wholesaleMinQty }) => (
                 <li key={product.item_id} className="py-4 flex gap-4">
                   <img
                     src={product.img}
@@ -136,7 +136,15 @@ export default function CartDrawer() {
                         </h3>
                         <p className="font-body text-xs text-cream-100/65">
                           {formatNaira(unitPrice)} each
+                          {isWholesale && (
+                            <span className="ml-2 text-gold-300 font-medium">· Wholesale</span>
+                          )}
                         </p>
+                        {!isWholesale && wholesalePrice && wholesaleMinQty && (
+                          <p className="font-body text-[11px] text-gold-300/80 mt-0.5">
+                            Add {wholesaleMinQty - qty} more for {formatNaira(wholesalePrice)}/pc wholesale
+                          </p>
+                        )}
                       </div>
                       <button
                         type="button"

@@ -30,9 +30,12 @@ export interface Product {
   return_deadline_in_days?: number   // Days window if accepts_returns is true
   return_policy?: string             // Public policy URL
 
-  // --- Website UI Display Fields ---
+  // --- Website UI & Wholesale Fields ---
   category: 'skincare' | 'fragrance' | 'gifting'
   name: string                       // Short name for UI card
+  size?: string                      // Pack size (e.g. "30ml", "500ml", "1L")
+  wholesale_price?: string           // Wholesale unit price (e.g. "1800.00 NGN")
+  wholesale_min_qty?: number         // Minimum quantity for wholesale pricing
   desc?: string                      // Short description for UI card
   tag?: string                       // Tag badge for Skincare cards (e.g. "Deep Moisture")
   type?: string                      // Type badge for Fragrance cards (e.g. "Perfume Oil")
@@ -59,8 +62,9 @@ export const PRODUCTS: Product[] = [
     title: 'Eimaan Maison Body Butter — Deep Moisture Nourishing Cream',
     category: 'skincare',
     tag: 'Deep Moisture',
-    desc: 'Rich body butter that locks in moisture and keeps dry skin soft all day.',
-    description: 'Thick, rich and deeply nourishing body butter crafted with natural botanical butters. Leaves skin intensely soft, hydrated, and glowing all day long.',
+    desc: 'Rich, creamy blend of Shea Butter, Mango Butter, Coconut Oil, and Vitamin E for silky-smooth skin.',
+    description:
+      'Treat your skin to the luxury of deep nourishment. Our Body Butter is a rich, creamy blend formulated with Shea Butter, Mango Butter, Coconut Oil and Vitamin E to help moisturise, soften and nourish the skin. It leaves your skin feeling silky-smooth, supple and beautifully moisturised, making it a perfect addition to your daily body-care routine.',
     img: '/products/body-butter.jpg',
     image_url: 'https://eimaanmaison.atlabx.com/products/body-butter.jpg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
@@ -68,7 +72,9 @@ export const PRODUCTS: Product[] = [
     seller_name: STORE_CONFIG.sellerName,
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
-    price: '1800.00 NGN',
+    price: '2000.00 NGN',
+    wholesale_price: '1800.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Body Moisturizers',
     target_countries: STORE_CONFIG.targetCountries,
@@ -80,11 +86,13 @@ export const PRODUCTS: Product[] = [
   {
     item_id: 'EM-SKIN-002',
     name: 'Exfoliating Shower Gel',
-    title: 'Eimaan Maison Exfoliating Shower Gel — 100% Natural Glow Cleanser',
+    size: '1L',
+    title: 'Eimaan Maison Exfoliating Shower Gel (1L) — 100% Natural Glow Cleanser',
     category: 'skincare',
-    tag: '100% Natural',
-    desc: 'Gently clears dead skin buildup while cleansing, leaving skin smooth and even.',
-    description: 'Cleanses deep, nourishes soft, and enhances a natural radiant glow. Formulated with 100% natural micro-exfoliants for a smooth, bright, even-toned complexion.',
+    tag: '1L · Deep Glow',
+    desc: 'Gently cleanses and clears dead skin buildup, leaving skin smooth, soft, and refreshed.',
+    description:
+      'Enjoy a refreshing cleansing experience with our Exfoliating Shower Gel (1L). Formulated to gently cleanse the skin, clear dead skin buildup, wash away impurities and leave your body feeling fresh, soft and beautifully refreshed after every bath. Cleanse. Refresh. Glow.',
     img: '/products/exfoliating-shower-gel.jpg',
     image_url: 'https://eimaanmaison.atlabx.com/products/exfoliating-shower-gel.jpg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
@@ -92,7 +100,9 @@ export const PRODUCTS: Product[] = [
     seller_name: STORE_CONFIG.sellerName,
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
-    price: '2000.00 NGN',
+    price: '6500.00 NGN',
+    wholesale_price: '5000.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Body Wash',
     target_countries: STORE_CONFIG.targetCountries,
@@ -104,11 +114,13 @@ export const PRODUCTS: Product[] = [
   {
     item_id: 'EM-SKIN-003',
     name: 'Shower Gel',
-    title: 'Eimaan Maison Daily Hydrating Shower Gel — Paraben-Free Formula',
+    size: '500ml',
+    title: 'Eimaan Maison Shower Gel (500ml) — Refreshing Daily Cleanser',
     category: 'skincare',
-    tag: 'All Skin Types',
-    desc: 'Paraben-free daily wash that cleanses without drying or tight skin after showering.',
-    description: 'Gentle daily cleanser that hydrates, brightens, and leaves skin refreshed without stripping natural moisture. Paraben-free formula suitable for all skin types.',
+    tag: '500ml · Daily Care',
+    desc: 'Gently cleanses and washes away impurities, leaving your body fresh, soft, and glowing.',
+    description:
+      'Enjoy a refreshing cleansing experience with our Shower Gel (500ml). Formulated to gently cleanse the skin, wash away impurities and leave your body feeling fresh, soft and beautifully refreshed after every bath. Cleanse. Refresh. Glow.',
     img: '/products/shower-gel.jpg',
     image_url: 'https://eimaanmaison.atlabx.com/products/shower-gel.jpg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
@@ -116,7 +128,9 @@ export const PRODUCTS: Product[] = [
     seller_name: STORE_CONFIG.sellerName,
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
-    price: '5000.00 NGN',
+    price: '3500.00 NGN',
+    wholesale_price: '2000.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Body Wash',
     target_countries: STORE_CONFIG.targetCountries,
@@ -127,12 +141,13 @@ export const PRODUCTS: Product[] = [
   },
   {
     item_id: 'EM-SKIN-004',
-    name: 'Skincare Gift Sets',
-    title: 'Eimaan Maison Complete Routine Skincare Gift Set',
+    name: 'Mini Self-Care Package',
+    title: 'Eimaan Maison Mini Self-Care Package — Curated Skincare Set',
     category: 'skincare',
-    tag: 'Complete Routine',
-    desc: 'A paired set with soap, lip gloss, and body cream for daily care or gifting.',
-    description: 'Curated luxury skincare set pairing artisanal soap, nourishing lip gloss, and restorative cream. A complete self-care gift or foundational daily skincare routine.',
+    tag: 'Gift & Starter Set',
+    desc: 'A paired mini set with artisanal soap, lip gloss, and body cream for daily care or gifting.',
+    description:
+      'Curated mini self-care package pairing artisanal soap, nourishing lip gloss, and restorative body cream. A complete starter routine or thoughtful gift for any occasion.',
     img: '/products/skincare-sets.jpeg',
     image_url: 'https://eimaanmaison.atlabx.com/products/skincare-sets.jpeg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
@@ -140,7 +155,9 @@ export const PRODUCTS: Product[] = [
     seller_name: STORE_CONFIG.sellerName,
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
-    price: '8500.00 NGN',
+    price: '2500.00 NGN',
+    wholesale_price: '2000.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Skin Care Sets',
     target_countries: STORE_CONFIG.targetCountries,
@@ -153,12 +170,14 @@ export const PRODUCTS: Product[] = [
   // ==================== FRAGRANCE COLLECTION ====================
   {
     item_id: 'EM-FRAG-001',
-    name: 'Code 03',
-    title: 'Eimaan Maison Code 03 — Concentrated Amber Perfume Oil',
+    name: 'Black Khumrah (Code 03)',
+    size: '30ml',
+    title: 'Eimaan Maison Black Khumrah (Code 03) — 30ml Concentrated Perfume Oil',
     category: 'fragrance',
-    type: 'Perfume Oil',
-    desc: 'Warm amber and spice oil with strong projection for day or evening wear.',
-    description: 'A rich amber accord featuring warm spices, resinous notes, and seductive undertones. Highly concentrated, alcohol-free perfume oil with extraordinary longevity.',
+    type: '30ml · Perfume Oil',
+    desc: 'Long-lasting elegance and unforgettable presence with warm amber and spice notes.',
+    description:
+      'Long-lasting elegance. Unforgettable presence. Our 30ml concentrated, alcohol-free Black Khumrah (Code 03) perfume oil blends warm spices, amber, and resinous undertones for all-day wear.',
     img: '/products/code-03.jpg',
     image_url: 'https://eimaanmaison.atlabx.com/products/code-03.jpg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=fragrance',
@@ -166,7 +185,9 @@ export const PRODUCTS: Product[] = [
     seller_name: STORE_CONFIG.sellerName,
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
-    price: '2000.00 NGN',
+    price: '2500.00 NGN',
+    wholesale_price: '2000.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Perfumes & Fragrances',
     target_countries: STORE_CONFIG.targetCountries,
@@ -178,11 +199,13 @@ export const PRODUCTS: Product[] = [
   {
     item_id: 'EM-FRAG-002',
     name: 'Floral Luxe',
-    title: 'Eimaan Maison Floral Luxe — White Floral & Musk Perfume Oil',
+    size: '30ml',
+    title: 'Eimaan Maison Floral Luxe — 30ml White Floral & Musk Perfume Oil',
     category: 'fragrance',
-    type: 'Perfume Oil',
+    type: '30ml · Perfume Oil',
     desc: 'Clean white florals layered over soft musk for a fresh, light scent.',
-    description: 'A luminous bouquet of delicate white florals intertwined with velvety soft musk. An elegant, airy, and effortlessly feminine artisanal perfume oil.',
+    description:
+      'A luminous 30ml bouquet of delicate white florals intertwined with velvety soft musk. An elegant, airy, and effortlessly feminine artisanal perfume oil.',
     img: '/products/floral-luxe.jpg',
     image_url: 'https://eimaanmaison.atlabx.com/products/floral-luxe.jpg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=fragrance',
@@ -191,6 +214,8 @@ export const PRODUCTS: Product[] = [
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
     price: '1500.00 NGN',
+    wholesale_price: '1200.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Perfumes & Fragrances',
     target_countries: STORE_CONFIG.targetCountries,
@@ -202,11 +227,13 @@ export const PRODUCTS: Product[] = [
   {
     item_id: 'EM-FRAG-003',
     name: 'Choco Layali',
-    title: 'Eimaan Maison Choco Layali — Gourmand Cocoa & Oriental Perfume Oil',
+    size: '30ml',
+    title: 'Eimaan Maison Choco Layali — 30ml Gourmand Cocoa & Oriental Perfume Oil',
     category: 'fragrance',
-    type: 'Perfume Oil',
+    type: '30ml · Perfume Oil',
     desc: 'Rich cocoa notes blended with a warm oriental base for evening and cool weather.',
-    description: 'Velvety dark cocoa notes layered upon a warm, sensual oriental base. An indulgent, intimate, and deeply alluring unisex artisanal perfume oil.',
+    description:
+      'Velvety dark cocoa notes layered upon a warm, sensual oriental base in a 30ml bottle. An indulgent, intimate, and deeply alluring unisex artisanal perfume oil.',
     img: '/products/choco-layali.jpg',
     image_url: 'https://eimaanmaison.atlabx.com/products/choco-layali.jpg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=fragrance',
@@ -215,6 +242,8 @@ export const PRODUCTS: Product[] = [
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
     price: '1500.00 NGN',
+    wholesale_price: '1200.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Perfumes & Fragrances',
     target_countries: STORE_CONFIG.targetCountries,
@@ -226,11 +255,13 @@ export const PRODUCTS: Product[] = [
   {
     item_id: 'EM-FRAG-004',
     name: 'Musk Royale',
-    title: 'Eimaan Maison Musk Royale — Powdery Woody Musk Perfume Oil',
+    size: '30ml',
+    title: 'Eimaan Maison Musk Royale — 30ml Powdery Woody Musk Perfume Oil',
     category: 'fragrance',
-    type: 'Perfume Oil',
+    type: '30ml · Perfume Oil',
     desc: 'Powdery white musk with warm woody notes for a clean, unisex everyday scent.',
-    description: 'A clean, powdery white musk enriched with warm woody depth. A timeless, unisex signature fragrance that radiates understated luxury and sophistication.',
+    description:
+      'A clean, powdery white musk enriched with warm woody depth in a 30ml bottle. A timeless, unisex signature fragrance that radiates understated luxury and sophistication.',
     img: '/products/musk-royale.jpg',
     image_url: 'https://eimaanmaison.atlabx.com/products/musk-royale.jpg',
     url: 'https://eimaanmaison.atlabx.com/shop?category=fragrance',
@@ -239,6 +270,8 @@ export const PRODUCTS: Product[] = [
     seller_url: STORE_CONFIG.sellerUrl,
     availability: 'in_stock',
     price: '1500.00 NGN',
+    wholesale_price: '1200.00 NGN',
+    wholesale_min_qty: 5,
     condition: 'new',
     product_category: 'Health & Beauty > Personal Care > Cosmetics > Perfumes & Fragrances',
     target_countries: STORE_CONFIG.targetCountries,

@@ -24,6 +24,10 @@ export interface CartItem {
 export interface CartLine {
   product: Product
   qty: number
+  retailPrice: number
+  wholesalePrice: number | null
+  wholesaleMinQty: number | null
+  isWholesale: boolean
   unitPrice: number
   lineTotal: number
 }
@@ -78,6 +82,9 @@ interface CartContextValue {
   subtotal: number
   hydrated: boolean
   isOpen: boolean
+  activeProduct: Product | null
+  openProduct: (product: Product) => void
+  closeProduct: () => void
   open: () => void
   close: () => void
   add: (id: string, qty?: number) => void
@@ -92,6 +99,9 @@ const CartContext = createContext<CartContextValue>({
   subtotal: 0,
   hydrated: false,
   isOpen: false,
+  activeProduct: null,
+  openProduct: () => {},
+  closeProduct: () => {},
   open: () => {},
   close: () => {},
   add: () => {},
@@ -103,6 +113,7 @@ const CartContext = createContext<CartContextValue>({
 export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(cartReducer, { items: [] })
   const [isOpen, setIsOpen] = useState(false)
+  const [activeProduct, setActiveProduct] = useState<Product | null>(null)
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
@@ -144,6 +155,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const open = useCallback(() => setIsOpen(true), [])
   const close = useCallback(() => setIsOpen(false), [])
+  const openProduct = useCallback((product: Product) => setActiveProduct(product), [])
+  const closeProduct = useCallback(() => setActiveProduct(null), [])
 
   const add = useCallback((id: string, qty = 1) => {
     dispatch({ type: 'add', id, qty })
@@ -174,10 +187,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     for (const item of state.items) {
       const product = PRODUCT_MAP.get(item.id)
       if (!product) continue
-      const unitPrice = priceToNumber(product.price)
+      const retailPrice = priceToNumber(product.price)
+      const wsPrice = product.wholesale_price ? priceToNumber(product.wholesale_price) : 0
+      const wsMin = product.wholesale_min_qty ?? 0
+      const isWholesale = wsPrice > 0 && wsMin > 0 && item.qty >= wsMin
+      const unitPrice = isWholesale ? wsPrice : retailPrice
       result.push({
         product,
         qty: item.qty,
+        retailPrice,
+        wholesalePrice: wsPrice > 0 ? wsPrice : null,
+        wholesaleMinQty: wsMin > 0 ? wsMin : null,
+        isWholesale,
         unitPrice,
         lineTotal: unitPrice * item.qty,
       })
@@ -195,6 +216,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       hydrated,
       isOpen,
+      activeProduct,
+      openProduct,
+      closeProduct,
       open,
       close,
       add,
@@ -202,7 +226,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
     }),
-    [lines, count, subtotal, hydrated, isOpen, open, close, add, setQty, remove, clear]
+    [
+      lines,
+      count,
+      subtotal,
+      hydrated,
+      isOpen,
+      activeProduct,
+      openProduct,
+      closeProduct,
+      open,
+      close,
+      add,
+      setQty,
+      remove,
+      clear,
+    ]
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
