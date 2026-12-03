@@ -276,6 +276,33 @@ export const PRODUCTS: Product[] = [
     accepts_returns: false,
     return_policy: STORE_CONFIG.returnPolicyUrl,
   },
+  {
+    item_id: 'EM-SKIN-009',
+    name: 'The Glow & Butter Combo',
+    title: 'Eimaan Maison The Glow & Butter Combo — Body Butter & Glow Oil Duo',
+    category: 'skincare',
+    tag: 'Combo · Glow & Moisture',
+    desc: 'Your perfect duo for nourished, glowing skin—pairing our rich Body Butter with our brightening Glow Oil.',
+    description:
+      'Your perfect duo for nourished, glowing skin. Combines our deeply moisturising Body Butter (Shea Butter, Mango Butter, Coconut Oil, and Vitamin E) with our radiant Glow Oil to lock in hydration, soften rough patches, and leave your skin silky-smooth and glowing all day.',
+    img: '/products/glow-butter-combo.jpg',
+    image_url: 'https://eimaanmaison.atlabx.com/products/glow-butter-combo.jpg',
+    url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
+    brand: STORE_CONFIG.brand,
+    seller_name: STORE_CONFIG.sellerName,
+    seller_url: STORE_CONFIG.sellerUrl,
+    availability: 'in_stock',
+    price: '3500.00 NGN',
+    wholesale_price: '3000.00 NGN',
+    wholesale_min_qty: 5,
+    condition: 'new',
+    product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Skin Care Sets',
+    target_countries: STORE_CONFIG.targetCountries,
+    store_country: STORE_CONFIG.storeCountry,
+    is_eligible_search: true,
+    accepts_returns: false,
+    return_policy: STORE_CONFIG.returnPolicyUrl,
+  },
 
   // ==================== FRAGRANCE COLLECTION ====================
   {
