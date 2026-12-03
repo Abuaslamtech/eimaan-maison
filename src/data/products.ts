@@ -445,4 +445,31 @@ export const PRODUCTS: Product[] = [
     accepts_returns: false,
     return_policy: STORE_CONFIG.returnPolicyUrl,
   },
+
+  // ==================== GIFTING COLLECTION ====================
+  {
+    item_id: 'EM-GIFT-001',
+    name: 'Everyday Beauty Essentials',
+    title: 'Eimaan Maison Everyday Beauty Essentials — Complete Self-Care Collection',
+    category: 'gifting',
+    tag: 'Gift Collection · 6 Items',
+    desc: 'Complete 6-piece beauty set with facial wipes, 99% aloe vera gel, hand cream, rice milk soap, facial mask, and lip care.',
+    description:
+      'Discover our carefully selected beauty and skincare essentials, from facial cleansing wipes and soothing 99% aloe vera gel to nourishing hand cream, rice milk soap, facial mask and lip care. Everything you need to refresh, pamper and care for yourself, all in one collection.',
+    img: '/products/everyday-beauty-essentials.jpg',
+    image_url: 'https://eimaanmaison.atlabx.com/products/everyday-beauty-essentials.jpg',
+    url: 'https://eimaanmaison.atlabx.com/shop?category=gifting',
+    brand: STORE_CONFIG.brand,
+    seller_name: STORE_CONFIG.sellerName,
+    seller_url: STORE_CONFIG.sellerUrl,
+    availability: 'in_stock',
+    price: '10000.00 NGN',
+    condition: 'new',
+    product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Skin Care Sets',
+    target_countries: STORE_CONFIG.targetCountries,
+    store_country: STORE_CONFIG.storeCountry,
+    is_eligible_search: true,
+    accepts_returns: false,
+    return_policy: STORE_CONFIG.returnPolicyUrl,
+  },
 ]
