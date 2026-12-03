@@ -108,12 +108,12 @@ export default function Navbar() {
             : 'bg-transparent py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
           {/* Logo / Brand */}
           <Link
             to="/"
             aria-label="Eimaan Maison Home"
-            className="flex items-center gap-3 group min-h-11 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400 rounded-sm"
+            className="flex items-center gap-3 group min-h-11 shrink-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400 rounded-sm"
           >
             <picture>
               <source srcSet="/eimaan-logo.webp" type="image/webp" />
@@ -123,7 +123,7 @@ export default function Navbar() {
                 width={257}
                 height={40}
                 decoding="async"
-                className="h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-75"
+                className="h-8 sm:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-75"
               />
             </picture>
           </Link>
@@ -177,7 +177,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile cart + menu toggle */}
-          <div className="lg:hidden flex items-center gap-1">
+          <div className="lg:hidden flex items-center gap-2">
             <button
               type="button"
               id="mobile-cart-btn"
@@ -255,8 +255,8 @@ export default function Navbar() {
           type="button"
           aria-label="Back to top"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className={`fixed right-4 sm:right-8 z-40 w-11 h-11 flex items-center justify-center bg-gold-400 text-noir-900 shadow-lg hover:bg-gold-300 transition-[transform,background-color,bottom] duration-200 hover:-translate-y-1 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-noir-900 focus-visible:ring-gold-400 ${
-            stickyBarVisible ? 'bottom-24 sm:bottom-8' : 'bottom-8'
+          className={`fixed right-4 sm:right-8 z-40 w-11 h-11 items-center justify-center bg-gold-400 text-noir-900 shadow-lg hover:bg-gold-300 transition-[transform,background-color,bottom] duration-200 hover:-translate-y-1 active:translate-y-0 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-noir-900 focus-visible:ring-gold-400 ${
+            stickyBarVisible ? 'hidden sm:flex sm:bottom-8' : 'flex bottom-6 sm:bottom-8'
           }`}
         >
           <ChevronUp size={18} aria-hidden="true" />

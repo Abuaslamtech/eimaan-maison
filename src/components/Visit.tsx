@@ -158,15 +158,15 @@ export default function Visit() {
           </div>
 
           {/* Right: dark-styled embedded map */}
-          <div className="h-full min-h-[420px]">
-            <div className="glass-card overflow-hidden h-full min-h-[420px]">
+          <div className="h-full min-h-[260px] lg:min-h-[420px]">
+            <div className="glass-card overflow-hidden h-full min-h-[260px] lg:min-h-[420px]">
               <iframe
                 title="Eimaan Maison Location — Katsina, Nigeria"
                 src={MAPS_EMBED_URL}
                 width="100%"
                 height="100%"
+                className="min-h-[260px] lg:min-h-[420px]"
                 style={{
-                  minHeight: '420px',
                   border: 0,
                   filter: 'invert(0.9) hue-rotate(180deg) grayscale(0.3) contrast(0.9)',
                 }}

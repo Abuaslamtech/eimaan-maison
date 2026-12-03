@@ -34,7 +34,7 @@ export default function Footer() {
               <Link
                 key={l.href}
                 to={l.href}
-                className="font-body text-xs tracking-widest uppercase text-cream-100/80 hover:text-gold-300 transition-colors min-h-11 inline-flex items-center px-2 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
+                className="font-body text-xs tracking-widest uppercase text-cream-100/80 hover:text-gold-300 transition-colors min-w-[44px] min-h-11 inline-flex items-center justify-center px-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-400"
               >
                 {l.label}
               </Link>
@@ -77,7 +77,8 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left sm:pr-16">
           <p className="font-body text-xs text-cream-100/75">
-            &copy; {year} Eimaan Maison Enterprises · Registered business · BN 9650895
+            &copy; {year} Eimaan Maison Enterprises · Registered business ·{' '}
+            <span className="whitespace-nowrap">BN 9650895</span>
           </p>
           <p className="font-body text-xs text-cream-100/75">
             No. 12 Sabuwar Kasuwa, Katsina, Nigeria

@@ -5,6 +5,7 @@ interface SectionHeaderProps {
   title: ReactNode
   intro?: string
   align?: 'center' | 'left'
+  as?: 'h1' | 'h2'
   className?: string
 }
 
@@ -13,18 +14,20 @@ export default function SectionHeader({
   title,
   intro,
   align = 'center',
+  as = 'h2',
   className = 'mb-14',
 }: SectionHeaderProps) {
   const isCenter = align === 'center'
+  const Heading = as
 
   return (
     <div className={`${isCenter ? 'text-center' : 'text-left'} ${className}`}>
       <p className="font-body text-xs tracking-[0.2em] uppercase text-gold-300 mb-3">
         {eyebrow}
       </p>
-      <h2 className="font-display text-4xl md:text-5xl font-light text-cream-100 mb-5 leading-tight text-balance">
+      <Heading className="font-display text-4xl md:text-5xl font-light text-cream-100 mb-5 leading-tight text-balance">
         {title}
-      </h2>
+      </Heading>
       <div className={`gold-divider w-24 ${isCenter ? 'mx-auto' : ''} ${intro ? 'mb-7' : ''}`} />
       {intro && (
         <p

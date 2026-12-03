@@ -70,6 +70,12 @@ section[id] {
   scroll-margin-top: 5rem;
 }
 
+input,
+select,
+textarea {
+  scroll-margin-top: 6rem;
+}
+
 /* ─────────────────────────────────────────────
    Scrollbar
 ───────────────────────────────────────────── */

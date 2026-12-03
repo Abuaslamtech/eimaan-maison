@@ -64,6 +64,7 @@ export default function ShopPage() {
     >
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeader
+          as="h1"
           eyebrow="The Collection"
           title={
             <>
@@ -76,7 +77,7 @@ export default function ShopPage() {
 
         {/* Filters + Search */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2" role="group" aria-label="Filter by category">
             {CATEGORIES.map(cat => {
               const active = category === cat.id
               return (
@@ -129,7 +130,7 @@ export default function ShopPage() {
 
         {/* Product Grid */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {filtered.map(product => (
               <ProductCard key={product.item_id} product={product} />
             ))}

@@ -46,8 +46,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
         {badge && (
-          <div className="absolute top-3 left-3">
-            <span className="inline-block font-body text-xs font-medium tracking-[0.15em] uppercase text-gold-300 border border-gold-400/40 bg-noir-900/90 backdrop-blur-sm px-2.5 py-1">
+          <div className="absolute top-2 left-2 sm:top-3 sm:left-3">
+            <span className="inline-block font-body text-[10px] sm:text-xs font-medium tracking-[0.12em] sm:tracking-[0.15em] uppercase text-gold-300 border border-gold-400/40 bg-noir-900/90 backdrop-blur-sm px-2 py-0.5 sm:px-2.5 sm:py-1">
               {badge}
             </span>
           </div>
@@ -59,24 +59,24 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Content */}
-      <div className="p-6 flex flex-col flex-1">
-        <div className="flex items-baseline justify-between gap-3 mb-2">
-          <h3 className="font-display text-xl text-cream-100">{product.name}</h3>
-          <span className="font-display text-lg font-medium text-gold-300 shrink-0">
+      <div className="p-3.5 sm:p-6 flex flex-col flex-1">
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3 mb-1.5 sm:mb-2">
+          <h3 className="font-display text-base sm:text-xl text-cream-100 leading-snug">{product.name}</h3>
+          <span className="font-display text-sm sm:text-lg font-medium text-gold-300 shrink-0">
             {formatPrice(product.price)}
           </span>
         </div>
 
-        <p className="font-body text-sm text-cream-100/80 leading-relaxed mb-6 flex-1">
+        <p className="font-body text-xs sm:text-sm text-cream-100/80 leading-relaxed mb-3.5 sm:mb-6 flex-1 line-clamp-2 sm:line-clamp-none">
           {product.desc}
         </p>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-1 sm:gap-2">
           <button
             type="button"
             disabled={!inStock}
             onClick={handleAdd}
-            className={`w-full px-4 py-2.5 ${
+            className={`w-full px-2.5 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs ${
               inStock
                 ? 'btn-gold'
                 : 'inline-flex items-center justify-center gap-2 min-h-11 text-xs font-medium tracking-widest uppercase border border-cream-100/15 text-cream-100/40 cursor-not-allowed'

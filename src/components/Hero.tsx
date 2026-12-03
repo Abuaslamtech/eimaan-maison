@@ -43,14 +43,14 @@ export default function Hero() {
         </p>
 
         {/* CTAs — 1 primary + 1 secondary */}
-        <div className="animate-fade-in-up delay-150 flex flex-wrap items-center justify-center gap-4">
+        <div className="animate-fade-in-up delay-150 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none mx-auto">
           <a
             href={waLink("Hi Eimaan Maison, I'd like to book a skincare consultation.")}
             target="_blank"
             rel="noopener noreferrer"
             id="hero-consult-cta"
             aria-label="Book a personalized skincare consultation on WhatsApp (opens in new tab)"
-            className="btn-gold"
+            className="btn-gold w-full sm:w-auto"
           >
             <BookOpen size={15} aria-hidden="true" />
             Book a Consultation
@@ -59,7 +59,7 @@ export default function Hero() {
             to="/shop"
             id="hero-explore-cta"
             aria-label="Shop our skincare and fragrance collection"
-            className="btn-ghost"
+            className="btn-ghost w-full sm:w-auto"
           >
             <ShoppingBag size={15} aria-hidden="true" />
             Shop Collection

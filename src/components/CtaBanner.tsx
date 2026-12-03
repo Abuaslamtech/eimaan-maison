@@ -30,14 +30,14 @@ export default function CtaBanner() {
           Message us on WhatsApp for routine advice, product sizes, gift boxes, or nationwide delivery.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none mx-auto">
           <a
             href={waLink()}
             target="_blank"
             rel="noopener noreferrer"
             id="cta-whatsapp"
             aria-label="Chat with Eimaan Maison on WhatsApp (opens in new tab)"
-            className="btn-gold"
+            className="btn-gold w-full sm:w-auto"
           >
             <MessageCircle size={16} aria-hidden="true" />
             WhatsApp Eimaan Maison
@@ -48,7 +48,7 @@ export default function CtaBanner() {
             rel="noopener noreferrer"
             id="cta-consult"
             aria-label="Book a skincare consultation session via WhatsApp (opens in new tab)"
-            className="btn-ghost"
+            className="btn-ghost w-full sm:w-auto"
           >
             <BookOpen size={16} aria-hidden="true" />
             Book a Consultation

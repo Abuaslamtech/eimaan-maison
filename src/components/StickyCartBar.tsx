@@ -11,7 +11,7 @@ export default function StickyCartBar() {
 
   return (
     <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 sm:w-full sm:max-w-md animate-fade-in-up motion-reduce:animate-none">
-      <div className="bg-noir-900/95 backdrop-blur-xl border border-gold-400/35 shadow-[0_12px_40px_rgba(0,0,0,0.65)] px-4 py-3 flex items-center justify-between gap-4">
+      <div className="bg-noir-950 border border-gold-400/40 shadow-[0_12px_40px_rgba(0,0,0,0.85)] px-4 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-9 h-9 border border-gold-400/30 flex items-center justify-center text-gold-400 shrink-0">
             <ShoppingBag size={16} aria-hidden="true" />
