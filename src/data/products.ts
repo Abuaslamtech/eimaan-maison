@@ -222,6 +222,33 @@ export const PRODUCTS: Product[] = [
     accepts_returns: false,
     return_policy: STORE_CONFIG.returnPolicyUrl,
   },
+  {
+    item_id: 'EM-SKIN-007',
+    name: 'Botanica Afri Black Soap',
+    title: 'Eimaan Maison Botanica Afri Black Soap — Purifying Botanical Cleanser',
+    category: 'skincare',
+    tag: 'Purifying · Black Soap',
+    desc: 'Purifying black soap that gently exfoliates, clears excess oil, and helps brighten dark spots.',
+    description:
+      'A purifying black soap that helps cleanse the skin, remove dirt and excess oil, and gently exfoliate dead skin cells. With regular use, it helps improve the appearance of dark spots, uneven skin tone and post-sun dullness, leaving your skin feeling clean, smooth and refreshed. Cleanse. Renew. Reveal Your Glow.',
+    img: '/products/botanica-black-soap.jpg',
+    image_url: 'https://eimaanmaison.atlabx.com/products/botanica-black-soap.jpg',
+    url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
+    brand: STORE_CONFIG.brand,
+    seller_name: STORE_CONFIG.sellerName,
+    seller_url: STORE_CONFIG.sellerUrl,
+    availability: 'in_stock',
+    price: '4500.00 NGN',
+    wholesale_price: '4000.00 NGN',
+    wholesale_min_qty: 5,
+    condition: 'new',
+    product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Body Wash',
+    target_countries: STORE_CONFIG.targetCountries,
+    store_country: STORE_CONFIG.storeCountry,
+    is_eligible_search: true,
+    accepts_returns: false,
+    return_policy: STORE_CONFIG.returnPolicyUrl,
+  },
 
   // ==================== FRAGRANCE COLLECTION ====================
   {
