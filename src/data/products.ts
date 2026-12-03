@@ -249,6 +249,33 @@ export const PRODUCTS: Product[] = [
     accepts_returns: false,
     return_policy: STORE_CONFIG.returnPolicyUrl,
   },
+  {
+    item_id: 'EM-SKIN-008',
+    name: 'Glow Elixir & Botanica Combo',
+    title: 'Eimaan Maison Glow Elixir & Botanica Combo — All Skin Types Set',
+    category: 'skincare',
+    tag: 'Combo · All Skin Types',
+    desc: 'Complete cleansing and glow duo pairing Botanica Afri Black Soap with 100ml Glow Elixir oil for all skin types.',
+    description:
+      'A complete daily glow routine for all skin types, pairing our purifying Botanica Afri Black Soap with our 100ml Glow Elixir nourishing oil. Cleanse away impurities and dead skin cells, then lock in moisture and brighten uneven skin tone for a soft, smooth, radiant complexion. Cleanse. Nourish. Glow.',
+    img: '/products/glow-botanica-combo.jpg',
+    image_url: 'https://eimaanmaison.atlabx.com/products/glow-botanica-combo.jpg',
+    url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
+    brand: STORE_CONFIG.brand,
+    seller_name: STORE_CONFIG.sellerName,
+    seller_url: STORE_CONFIG.sellerUrl,
+    availability: 'in_stock',
+    price: '7500.00 NGN',
+    wholesale_price: '7000.00 NGN',
+    wholesale_min_qty: 5,
+    condition: 'new',
+    product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Skin Care Sets',
+    target_countries: STORE_CONFIG.targetCountries,
+    store_country: STORE_CONFIG.storeCountry,
+    is_eligible_search: true,
+    accepts_returns: false,
+    return_policy: STORE_CONFIG.returnPolicyUrl,
+  },
 
   // ==================== FRAGRANCE COLLECTION ====================
   {
