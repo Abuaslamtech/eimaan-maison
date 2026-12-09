@@ -4,7 +4,7 @@ import { Link } from '../lib/router'
 import SectionHeader from './SectionHeader'
 import ProductCard from './ProductCard'
 
-const SKINCARE_PRODUCTS = PRODUCTS.filter(p => p.category === 'skincare')
+const SKINCARE_PRODUCTS = PRODUCTS.filter(p => p.category === 'skincare').slice(0, 4)
 
 export default function Skincare() {
   return (
