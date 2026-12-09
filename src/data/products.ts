@@ -303,6 +303,33 @@ export const PRODUCTS: Product[] = [
     accepts_returns: false,
     return_policy: STORE_CONFIG.returnPolicyUrl,
   },
+  {
+    item_id: 'EM-SKIN-010',
+    name: 'Rice Milk Soap',
+    title: 'Eimaan Maison Rice Milk Soap — Gentle Brightening Bar',
+    category: 'skincare',
+    tag: 'Brightening · Bar Soap',
+    desc: 'Gentle rice milk soap bar that cleanses, softens, and helps brighten uneven skin tone.',
+    description:
+      'A gentle cleansing bar formulated with rice milk extract to help remove excess oil and impurities, soften skin texture, and support a brighter, more even-looking complexion for daily face and body care.',
+    img: '/products/rice-milk-soap.jpg',
+    image_url: 'https://eimaanmaison.atlabx.com/products/rice-milk-soap.jpg',
+    url: 'https://eimaanmaison.atlabx.com/shop?category=skincare',
+    brand: STORE_CONFIG.brand,
+    seller_name: STORE_CONFIG.sellerName,
+    seller_url: STORE_CONFIG.sellerUrl,
+    availability: 'in_stock',
+    price: '1200.00 NGN',
+    wholesale_price: '900.00 NGN',
+    wholesale_min_qty: 12,
+    condition: 'new',
+    product_category: 'Health & Beauty > Personal Care > Cosmetics > Skin Care > Body Wash',
+    target_countries: STORE_CONFIG.targetCountries,
+    store_country: STORE_CONFIG.storeCountry,
+    is_eligible_search: true,
+    accepts_returns: false,
+    return_policy: STORE_CONFIG.returnPolicyUrl,
+  },
 
   // ==================== FRAGRANCE COLLECTION ====================
   {
