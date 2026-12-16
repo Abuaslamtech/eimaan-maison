@@ -5,6 +5,7 @@ import {
   MAPS_URL,
   PHONE_DISPLAY,
   PHONE_NUMBER,
+  WHATSAPP_DISPLAY,
   waLink,
 } from '../lib/contact'
 import SectionHeader from './SectionHeader'
@@ -131,7 +132,7 @@ export default function Visit() {
                     WhatsApp (24/7 Orders)
                   </span>
                   <span className="font-display text-base text-cream-100 group-hover:text-gold-400 transition-colors">
-                    {PHONE_DISPLAY}
+                    {WHATSAPP_DISPLAY}
                   </span>
                 </div>
               </a>

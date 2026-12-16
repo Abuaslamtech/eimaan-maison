@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react'
+import { EMAIL_ADDRESS } from '../lib/contact'
 import SectionHeader from './SectionHeader'
 
 const FAQ_ITEMS = [
@@ -16,7 +17,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How can I book a skin consultation or place an order?',
-    a: 'Message us anytime on WhatsApp at +234 813 893 3237 (open 24/7 for WhatsApp orders) or email eimaanmaison@gmail.com.',
+    a: `Message us anytime on WhatsApp at +234 813 893 3237 (open 24/7 for WhatsApp orders) or email ${EMAIL_ADDRESS}.`,
   },
   {
     q: 'What payment methods do you accept?',

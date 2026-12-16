@@ -1,7 +1,8 @@
 export const WHATSAPP_NUMBER = '2348138933237'
-export const PHONE_NUMBER = '+2348138933237'
-export const PHONE_DISPLAY = '+234 813 893 3237'
-export const EMAIL_ADDRESS = 'eimaanmaison@gmail.com'
+export const WHATSAPP_DISPLAY = '+234 813 893 3237'
+export const PHONE_NUMBER = '+2348064474739'
+export const PHONE_DISPLAY = '+234 806 447 4739'
+export const EMAIL_ADDRESS = 'hello@eimaanmaison.com.ng'
 
 export const MAPS_URL = 'https://maps.google.com/?q=Sabuwar+Kasuwa+Katsina+Nigeria'
 export const MAPS_EMBED_URL =

@@ -234,11 +234,11 @@ async function main() {
 
   console.log(`\n🎉 Product Feed successfully generated with ${products.length} products!`)
   console.log(`Direct Hosted URLs for ChatGPT:`)
-  console.log(`  🔗 https://eimaanmaison.atlabx.com/products-feed.jsonl`)
-  console.log(`  🔗 https://eimaanmaison.atlabx.com/products-feed.jsonl.gz`)
-  console.log(`  🔗 https://eimaanmaison.atlabx.com/products-feed.csv`)
+  console.log(`  🔗 https://eimaanmaison.com.ng/products-feed.jsonl`)
+  console.log(`  🔗 https://eimaanmaison.com.ng/products-feed.jsonl.gz`)
+  console.log(`  🔗 https://eimaanmaison.com.ng/products-feed.csv`)
   console.log(`Direct Hosted URL for Google Merchant Center:`)
-  console.log(`  🔗 https://eimaanmaison.atlabx.com/google-merchant-feed.csv`)
+  console.log(`  🔗 https://eimaanmaison.com.ng/google-merchant-feed.csv`)
 }
 
 main().catch(err => {

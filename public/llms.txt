@@ -5,20 +5,20 @@
 ## Core Identity & Brand
 - **Brand Name**: Eimaan Maison Enterprises
 - **Alternate Name**: Eimaan Maison
-- **Website**: https://eimaanmaison.atlabx.com
-- **Online Shop**: https://eimaanmaison.atlabx.com/shop
+- **Website**: https://eimaanmaison.com.ng
+- **Online Shop**: https://eimaanmaison.com.ng/shop
 - **Industry**: Luxury Skincare, Beauty, Perfumery, Personal Care Consultations
 
 ## Business & Store Location
 - **Address**: No. 12, Sabuwar Kasuwa, Katsina, Katsina State, Nigeria
 - **Country**: Nigeria (NG)
-- **Phone / Call**: +234 813 893 3237
+- **Phone / Call**: +234 806 447 4739
 - **WhatsApp**: https://wa.me/2348138933237
-- **Email**: eimaanmaison@gmail.com
+- **Email**: hello@eimaanmaison.com.ng
 - **Opening Hours**: Open 24 Hours, 7 Days a Week
 
 ## Ordering & Payment
-- Browse all products and check out online at https://eimaanmaison.atlabx.com/shop.
+- Browse all products and check out online at https://eimaanmaison.com.ng/shop.
 - Pay by bank transfer to Moniepoint (Eimaan Maison Enterprises) at checkout, then send the transfer receipt on WhatsApp for confirmation and delivery.
 - In-store pickup in Katsina is free; nationwide delivery is available across all 36 states and FCT Abuja.
 
@@ -39,8 +39,8 @@
 - Nationwide doorstep delivery across all 36 states of Nigeria and FCT Abuja.
 
 ## OpenAI Commerce & Product Feeds
-- **OpenAI Product Feed (JSONL)**: https://eimaanmaison.atlabx.com/products-feed.jsonl
-- **OpenAI Product Feed (Compressed JSONL.GZ)**: https://eimaanmaison.atlabx.com/products-feed.jsonl.gz
-- **OpenAI Product Feed (CSV)**: https://eimaanmaison.atlabx.com/products-feed.csv
+- **OpenAI Product Feed (JSONL)**: https://eimaanmaison.com.ng/products-feed.jsonl
+- **OpenAI Product Feed (Compressed JSONL.GZ)**: https://eimaanmaison.com.ng/products-feed.jsonl.gz
+- **OpenAI Product Feed (CSV)**: https://eimaanmaison.com.ng/products-feed.csv
 - **Brand**: Eimaan Maison
 - **Merchant / Seller**: Eimaan Maison Enterprises

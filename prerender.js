@@ -12,12 +12,12 @@ const DEFAULT_TITLE =
 const DEFAULT_DESC =
   '<meta name="description" content="Eimaan Maison is a luxury skincare and beauty brand offering thoughtfully formulated skincare, personalized consultations, premium fragrances, and curated luxury essentials in Katsina, Nigeria." />'
 const DEFAULT_ROBOTS = '<meta name="robots" content="index, follow" />'
-const DEFAULT_CANONICAL = '<link rel="canonical" href="https://eimaanmaison.atlabx.com/" />'
+const DEFAULT_CANONICAL = '<link rel="canonical" href="https://eimaanmaison.com.ng/" />'
 const DEFAULT_OG_TITLE =
   '<meta property="og:title" content="Eimaan Maison | Luxury Skincare, Beauty &amp; Fragrance" />'
 const DEFAULT_OG_DESC =
   '<meta property="og:description" content="Premium skincare formulated with care, personalized consultations, and curated fragrances. Eimaan Maison — where luxury meets your skin." />'
-const DEFAULT_OG_URL = '<meta property="og:url" content="https://eimaanmaison.atlabx.com/" />'
+const DEFAULT_OG_URL = '<meta property="og:url" content="https://eimaanmaison.com.ng/" />'
 
 function buildShopJsonLd() {
   const feedPath = toAbsolute('public/products-feed.jsonl')
@@ -47,7 +47,7 @@ function buildShopJsonLd() {
           brand: { '@type': 'Brand', name: p.brand },
           offers: {
             '@type': 'Offer',
-            url: 'https://eimaanmaison.atlabx.com/shop',
+            url: 'https://eimaanmaison.com.ng/shop',
             priceCurrency: 'NGN',
             price: Number.isFinite(numericPrice) ? numericPrice : 0,
             availability:
@@ -70,10 +70,10 @@ function applyRouteMeta(html, route) {
     let out = html
       .replace(DEFAULT_TITLE, '<title>Shop All Products | Eimaan Maison</title>')
       .replace(DEFAULT_DESC, `<meta name="description" content="${shopDesc}" />`)
-      .replace(DEFAULT_CANONICAL, '<link rel="canonical" href="https://eimaanmaison.atlabx.com/shop" />')
+      .replace(DEFAULT_CANONICAL, '<link rel="canonical" href="https://eimaanmaison.com.ng/shop" />')
       .replace(DEFAULT_OG_TITLE, '<meta property="og:title" content="Shop All Products | Eimaan Maison" />')
       .replace(DEFAULT_OG_DESC, `<meta property="og:description" content="${shopDesc}" />`)
-      .replace(DEFAULT_OG_URL, '<meta property="og:url" content="https://eimaanmaison.atlabx.com/shop" />')
+      .replace(DEFAULT_OG_URL, '<meta property="og:url" content="https://eimaanmaison.com.ng/shop" />')
     const jsonLd = buildShopJsonLd()
     if (jsonLd) {
       out = out.replace('</head>', jsonLd)
@@ -85,8 +85,8 @@ function applyRouteMeta(html, route) {
     return html
       .replace(DEFAULT_TITLE, '<title>Checkout | Eimaan Maison</title>')
       .replace(DEFAULT_ROBOTS, '<meta name="robots" content="noindex, nofollow" />')
-      .replace(DEFAULT_CANONICAL, '<link rel="canonical" href="https://eimaanmaison.atlabx.com/checkout" />')
-      .replace(DEFAULT_OG_URL, '<meta property="og:url" content="https://eimaanmaison.atlabx.com/checkout" />')
+      .replace(DEFAULT_CANONICAL, '<link rel="canonical" href="https://eimaanmaison.com.ng/checkout" />')
+      .replace(DEFAULT_OG_URL, '<meta property="og:url" content="https://eimaanmaison.com.ng/checkout" />')
   }
 
   return html
